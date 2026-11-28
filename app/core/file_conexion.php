@@ -171,12 +171,11 @@ function asegurarEsquemaPaciente($mysqli)
             primelab_query($mysqli, "UPDATE paciente SET contrasena = dni WHERE contrasena IS NULL OR contrasena = ''");
         }
     }
+    primelab_query(
+        $mysqli,
+        "ALTER TABLE paciente MODIFY contrasena VARCHAR(255) DEFAULT NULL"
+    );
 }
-
-primelab_query(
-    $mysqli,
-    "ALTER TABLE paciente MODIFY contrasena VARCHAR(255) DEFAULT NULL"
-);
 /**
  * Auto-reparación del esquema de `cita` y `cita_historial`.
  * Evita el error fatal "Unknown column 'c.diagnostico'" cuando la base de
@@ -247,11 +246,13 @@ function asegurarAdministradores($mysqli)
         @$stmt->execute();
         $stmt->close();
     }
+
+    primelab_query(
+        $mysqli,
+        "ALTER TABLE administrador MODIFY contrasena VARCHAR(255) NOT NULL"
+    );
 }
-primelab_query(
-    $mysqli,
-    "ALTER TABLE administrador MODIFY contrasena VARCHAR(255) NOT NULL"
-);
+
 /** Lista de administradores de ejemplo (mínimo 3, solicitado para la demo). */
 
 function administradoresDefecto()
