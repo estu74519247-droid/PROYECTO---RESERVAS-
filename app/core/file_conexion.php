@@ -520,8 +520,8 @@ function crearPacienteDesdeApi($mysqli, array $usuario)
     $codp = generarCodigo($mysqli, 'paciente', 'codp', 'PAC');
     $seguro = 'SIS';
     $fechareg = date('Y-m-d');
-    $contrasena = $dni;
-
+    $contrasena = password_hash($dni, PASSWORD_DEFAULT);
+    
     $stmt = $mysqli->prepare("INSERT INTO paciente (codp, nomp, apep, dni, telp, correo, contrasena, seguro, fechareg) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
     $stmt->bind_param("sssssssss", $codp, $nomp, $apep, $dni, $telpDb, $correoDb, $contrasena, $seguro, $fechareg);
     $ok = $stmt->execute();

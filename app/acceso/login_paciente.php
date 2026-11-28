@@ -38,13 +38,52 @@ if (!$paciente) {
     redirigir("index.html?error=noexiste&dni=" . urlencode($dni));
 }
 
+
 $guardada = (string)($paciente['contrasena'] ?? '');
 
+$esHash = (
+    strpos($guardada, '$2y$') === 0 ||
+    strpos($guardada, '$argon2') === 0
+);
 
-$claveApi = (string)($usuarioDirectorio['contrasena'] ?? '');
-$claveOk = hash_equals($guardada, $contrasena)
-        || hash_equals((string)$paciente['dni'], $contrasena)
-        || ($claveApi !== '' && hash_equals($claveApi, $contrasena));
+$claveOk = false;
+
+if ($esHash) {
+    // Comprueba contraseñas protegidas.
+    $claveOk = password_verify($contrasena, $guardada);
+} else {
+    // Compatibilidad temporal con cuentas antiguas.
+    $claveAntigua = ($guardada !== '' && hash_equals($guardada, $contrasena));
+
+    $claveDni = (
+        $guardada === '' &&
+        hash_equals((string)$paciente['dni'], $contrasena)
+    );
+
+    $claveApi = (string)($usuarioDirectorio['contrasena'] ?? '');
+
+    $claveDirectorio = (
+        $claveApi !== '' &&
+        hash_equals($claveApi, $contrasena)
+    );
+
+    $claveOk = $claveAntigua || $claveDni || $claveDirectorio;
+}
+
+// Convertir automáticamente las contraseñas antiguas.
+if ($claveOk && !$esHash) {
+
+    $nuevoHash = password_hash($contrasena, PASSWORD_DEFAULT);
+
+    $stmt = $mysqli->prepare(
+        "UPDATE paciente SET contrasena = ? WHERE codp = ?"
+    );
+
+    $stmt->bind_param("ss", $nuevoHash, $paciente['codp']);
+    $stmt->execute();
+    $stmt->close();
+}
+
 
 if (!$claveOk) {
     $mysqli->close();
