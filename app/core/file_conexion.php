@@ -312,7 +312,6 @@ function buscarAdministrador($mysqli, $usuario, $correo)
     return null;
 }
 
-
 /**
  * Carga la copia local de `usuarios.json` incluida en el proyecto.
  * Así la búsqueda por DNI funciona incluso si la API Node.js está apagada.
