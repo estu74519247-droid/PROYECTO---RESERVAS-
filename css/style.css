@@ -1,5 +1,3 @@
-/* css/style.css — PrimeLab (tema teal/cream, reconstruido) */
-
 :root {
   --teal-900: #0e3a37;
   --teal-800: #14504b;
@@ -4015,436 +4013,6 @@ a.summary-card:hover .summary-icon {
 }
 
 /* =========================================================
-   Mis citas — lista en tarjetas (scoped: no afecta a .table)
-   ========================================================= */
-.citas-filtros {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 18px;
-}
-.filtro-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 16px;
-  min-height: 42px;
-  border-radius: 999px;
-  border: 1px solid rgba(20, 80, 75, 0.18);
-  background: #fff;
-  color: var(--teal-800);
-  font:
-    700 15px "Source Sans 3",
-    sans-serif;
-  cursor: pointer;
-  transition:
-    background 0.15s ease,
-    color 0.15s ease,
-    border-color 0.15s ease;
-}
-.filtro-chip span {
-  min-width: 24px;
-  padding: 1px 8px;
-  border-radius: 999px;
-  background: var(--blue-100);
-  font-size: 13px;
-  text-align: center;
-}
-.filtro-chip:hover {
-  background: var(--blue-50);
-}
-.filtro-chip:focus-visible {
-  outline: 3px solid var(--blue-500);
-  outline-offset: 2px;
-}
-.filtro-chip.activo {
-  background: var(--teal-800);
-  border-color: var(--teal-800);
-  color: #fff;
-}
-.filtro-chip.activo span {
-  background: rgba(255, 255, 255, 0.22);
-  color: #fff;
-}
-
-.cita-lista {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 14px;
-}
-.cita-card {
-  --acento: var(--warning);
-  display: grid;
-  grid-template-columns: 76px minmax(0, 1.5fr) minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 18px 22px;
-  padding: 16px 20px 16px 16px;
-  background: #fff;
-  border: 1px solid rgba(20, 80, 75, 0.12);
-  border-left: 5px solid var(--acento);
-  border-radius: 16px;
-  box-shadow: 0 4px 14px rgba(20, 80, 75, 0.05);
-  transition:
-    box-shadow 0.15s ease,
-    transform 0.15s ease;
-}
-.cita-card:hover {
-  box-shadow: 0 10px 24px rgba(20, 80, 75, 0.11);
-  transform: translateY(-1px);
-}
-.cita-card[hidden] {
-  display: none;
-}
-.cita-card.estado-atendida {
-  --acento: var(--success);
-}
-.cita-card.estado-otras {
-  --acento: var(--danger);
-}
-.cita-card.estado-otras .cita-main,
-.cita-card.estado-otras .cita-medico {
-  opacity: 0.82;
-}
-
-.cita-fecha {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 10px 4px;
-  border-radius: 14px;
-  background: var(--blue-50);
-  border: 1px solid var(--blue-100);
-  color: var(--teal-800);
-  line-height: 1.05;
-  text-align: center;
-}
-.cita-fecha b {
-  font:
-    800 30px "Sora",
-    sans-serif;
-}
-.cita-fecha span {
-  margin-top: 2px;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-.cita-fecha small {
-  margin-top: 3px;
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.cita-main {
-  min-width: 0;
-}
-.cita-linea {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 10px;
-  margin-bottom: 6px;
-}
-.cita-hora {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--ink-soft);
-}
-.cita-esp {
-  margin: 0 0 4px;
-  font:
-    700 19px "Sora",
-    sans-serif;
-  color: var(--teal-900);
-}
-.cita-centro {
-  margin: 0;
-  font-size: 15px;
-  color: var(--ink-soft);
-}
-.cita-nota {
-  display: inline-block;
-  margin: 8px 0 0;
-  padding: 3px 10px;
-  border-radius: 8px;
-  background: var(--warning-bg);
-  border: 1px solid var(--warning-bd);
-  color: var(--warning);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.cita-medico {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-}
-.cita-medico > div {
-  min-width: 0;
-  display: grid;
-}
-.cita-medico small,
-.cita-costo small {
-  font-size: 12px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-.cita-medico strong {
-  font-size: 15px;
-  line-height: 1.3;
-}
-
-.cita-lado {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-}
-.cita-costo {
-  display: grid;
-  text-align: right;
-  white-space: nowrap;
-}
-.cita-costo strong {
-  font:
-    700 18px "Sora",
-    sans-serif;
-  color: var(--teal-800);
-}
-.cita-lado .button {
-  white-space: nowrap;
-}
-
-.citas-sin-resultados {
-  margin: 8px 0 0;
-  padding: 22px;
-  text-align: center;
-  color: var(--muted);
-  background: var(--blue-50);
-  border-radius: 14px;
-}
-.citas-sin-resultados[hidden] {
-  display: none;
-}
-
-.citas-vacio {
-  display: grid;
-  justify-items: center;
-  gap: 8px;
-  padding: 36px 16px 30px;
-  text-align: center;
-  border: 1.5px dashed var(--blue-200);
-  border-radius: 18px;
-  background: var(--blue-50);
-}
-.citas-vacio-ico {
-  font-size: 42px;
-}
-.citas-vacio h3 {
-  margin: 0;
-  font:
-    700 20px "Sora",
-    sans-serif;
-  color: var(--teal-900);
-}
-.citas-vacio p {
-  margin: 0 0 10px;
-  max-width: 380px;
-}
-
-@media (max-width: 1100px) {
-  .cita-card {
-    grid-template-columns: 76px minmax(0, 1fr);
-  }
-  .cita-medico,
-  .cita-lado {
-    grid-column: 2;
-  }
-  .cita-lado {
-    justify-content: space-between;
-    padding-top: 12px;
-    border-top: 1px dashed var(--blue-200);
-  }
-}
-@media (max-width: 560px) {
-  .cita-card {
-    grid-template-columns: 1fr;
-    padding: 16px;
-  }
-  .cita-fecha {
-    flex-direction: row;
-    justify-content: flex-start;
-    gap: 8px;
-    padding: 8px 12px;
-    width: fit-content;
-  }
-  .cita-fecha b {
-    font-size: 24px;
-  }
-  .cita-fecha small {
-    margin: 0;
-  }
-  .cita-medico,
-  .cita-lado {
-    grid-column: 1;
-  }
-  .cita-costo {
-    text-align: left;
-  }
-  .filtro-chip {
-    flex: 1 1 auto;
-    justify-content: center;
-  }
-}
-
-/* Alto contraste y movimiento reducido */
-body.alto-contraste .cita-card {
-  border-color: #000;
-  box-shadow: none;
-}
-body.alto-contraste .cita-fecha,
-body.alto-contraste .filtro-chip {
-  border-color: #000;
-}
-body.alto-contraste .filtro-chip.activo {
-  background: #000;
-  color: #fff;
-}
-@media (prefers-reduced-motion: reduce) {
-  .cita-card,
-  .filtro-chip {
-    transition: none;
-  }
-  .cita-card:hover {
-    transform: none;
-  }
-}
-
-/* =========================================================
-   Menú lateral — iconos visibles y menú móvil ordenado
-   ========================================================= */
-.nav-btn {
-  position: relative;
-  transition:
-    background 0.15s ease,
-    color 0.15s ease,
-    transform 0.15s ease;
-}
-/* El icono era "inline" y por eso width/height no se aplicaban */
-.nav-btn .ico {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  flex-shrink: 0;
-}
-.nav-btn .ico::before {
-  display: block;
-}
-.nav-btn.active .ico {
-  color: var(--accent); /* antes era casi negro sobre fondo oscuro */
-}
-.nav-btn:hover {
-  transform: translateX(2px);
-}
-
-@media (max-width: 900px) {
-  .sidebar {
-    padding: 16px 16px 18px;
-  }
-  .sidebar nav {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-    padding-bottom: 0;
-  }
-  .nav-label {
-    grid-column: 1 / -1;
-    margin: 0 4px 2px;
-  }
-  .nav-btn {
-    flex-direction: column;
-    justify-content: center;
-    gap: 6px;
-    min-height: 74px;
-    padding: 12px 8px;
-    text-align: center;
-    font-size: 15px;
-    line-height: 1.2;
-    white-space: normal;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 14px;
-  }
-  .nav-btn:hover {
-    transform: none;
-  }
-  .nav-btn .ico {
-    width: 26px;
-    height: 26px;
-  }
-  .nav-btn .ico::before {
-    width: 24px;
-    height: 24px;
-  }
-  .nav-btn.active {
-    background: rgba(227, 155, 114, 0.2);
-    border-color: var(--accent);
-    box-shadow: none;
-    color: #fff;
-  }
-  /* Páginas de admin: icono arriba, centrado */
-  .nav-btn:not(:has(.ico)) {
-    padding: 48px 8px 12px;
-  }
-  .nav-btn:not(:has(.ico))::after {
-    left: 50%;
-    top: 14px;
-    transform: translateX(-50%);
-  }
-  .account-actions {
-    display: block;
-    margin-top: 10px;
-    padding-top: 10px;
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
-  }
-  .account-actions .nav-btn {
-    flex-direction: row;
-    min-height: 48px;
-    width: 100%;
-    background: rgba(242, 179, 166, 0.1);
-    border-color: rgba(242, 179, 166, 0.3);
-  }
-  .account-actions .nav-btn:not(:has(.ico)) {
-    padding: 12px 14px 12px 46px;
-  }
-  .account-actions .nav-btn:not(:has(.ico))::after {
-    left: 16px;
-    top: 50%;
-    transform: translateY(-50%);
-  }
-}
-@media (max-width: 380px) {
-  .nav-btn {
-    font-size: 14px;
-    min-height: 68px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .nav-btn {
-    transition: none;
-  }
-  .nav-btn:hover {
-    transform: none;
-  }
-}
-
-/* =========================================================
    Menú lateral — iconos visibles y barra de menú en móvil
    ========================================================= */
 .nav-btn {
@@ -4493,26 +4061,17 @@ body.alto-contraste .filtro-chip.activo {
     min-width: 0;
     display: flex;
     flex-wrap: nowrap;
-    gap: 2px;
+    gap: 4px;
     padding: 0;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-mask-image: linear-gradient(
-      to right,
-      #000 calc(100% - 28px),
-      transparent
-    );
-    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
-    padding-right: 24px;
-  }
-  .sidebar nav::-webkit-scrollbar {
-    display: none;
+    overflow: visible;
   }
   .nav-label {
     display: none;
   }
   .nav-btn {
-    flex: 0 0 auto;
+    flex: 1 1 0;
+    min-width: 0;
+    justify-content: center;
     flex-direction: row;
     gap: 8px;
     min-height: 44px;
@@ -4580,6 +4139,52 @@ body.alto-contraste .filtro-chip.activo {
 @media (max-width: 620px) {
   .sidebar {
     top: 72px;
+    padding: 6px 8px;
+    gap: 6px;
+  }
+  .sidebar nav {
+    gap: 2px;
+  }
+  .nav-btn {
+    flex-direction: column;
+    gap: 3px;
+    min-height: 58px;
+    padding: 6px 2px;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.1;
+    white-space: normal;
+    text-align: center;
+    border-radius: 12px;
+  }
+  .nav-btn .ico,
+  .nav-btn .ico::before {
+    width: 22px;
+    height: 22px;
+  }
+  .nav-btn.active {
+    box-shadow: inset 0 -3px 0 var(--accent);
+  }
+  /* Admin: icono arriba, texto abajo */
+  .nav-btn:not(:has(.ico)) {
+    padding: 32px 2px 6px;
+  }
+  .nav-btn:not(:has(.ico))::after {
+    left: 50%;
+    top: 8px;
+    transform: translateX(-50%);
+  }
+  .account-actions {
+    padding-left: 6px;
+  }
+  .account-actions .nav-btn {
+    flex: 0 0 auto;
+    width: 42px;
+    min-height: 42px;
+  }
+  .account-actions .nav-btn:not(:has(.ico))::after {
+    top: 50%;
+    transform: translate(-50%, -50%);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -4588,5 +4193,93 @@ body.alto-contraste .filtro-chip.activo {
   }
   .nav-btn:hover {
     transform: none;
+  }
+}
+
+/* ---- Botón de tres rayas (solo celular y tablet) ---- */
+.menu-toggle {
+  display: none;
+}
+@media (max-width: 900px) {
+  .menu-toggle {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    flex-shrink: 0;
+    border-radius: 14px;
+    border: 1px solid rgba(20, 80, 75, 0.22);
+    background: #fff;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(20, 80, 75, 0.1);
+    transition: background 0.15s ease;
+  }
+  .menu-toggle span {
+    display: block;
+    width: 22px;
+    height: 2.5px;
+    border-radius: 2px;
+    background: var(--teal-800);
+    transition:
+      transform 0.2s ease,
+      opacity 0.2s ease;
+  }
+  .menu-toggle:focus-visible {
+    outline: 3px solid var(--blue-500);
+    outline-offset: 2px;
+  }
+  .menu-toggle.activo {
+    background: var(--teal-800);
+  }
+  .menu-toggle.activo span {
+    background: #fff;
+  }
+  .menu-toggle.activo span:nth-child(1) {
+    transform: translateY(7.5px) rotate(45deg);
+  }
+  .menu-toggle.activo span:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-toggle.activo span:nth-child(3) {
+    transform: translateY(-7.5px) rotate(-45deg);
+  }
+  .topbar-right {
+    gap: 10px;
+  }
+  /* Con JavaScript activo, la barra empieza cerrada */
+  .menu-js .sidebar {
+    display: none;
+  }
+  .menu-js .sidebar.abierto {
+    display: flex;
+    animation: menuBajar 0.18s ease-out;
+  }
+}
+@media (max-width: 480px) {
+  /* En celulares el nombre de la sección se oculta para que quepa el logo */
+  .topbar-right .section-tag {
+    display: none;
+  }
+}
+@keyframes menuBajar {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-js .sidebar.abierto {
+    animation: none;
+  }
+  .menu-toggle span {
+    transition: none;
   }
 }

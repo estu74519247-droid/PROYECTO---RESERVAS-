@@ -908,16 +908,51 @@ document.addEventListener("DOMContentLoaded", () => {
   configurarVerContrasena();
   configurarSaltarContenido();
 });
-/* Pega esto al final de js/main.js */
-/* Barra de menú móvil: centra la opción activa al cargar la página */
+
+/* Menú móvil: botón de tres rayas que abre y cierra la barra de opciones */
 (function () {
-  function centrarMenuActivo() {
-    var nav = document.querySelector(".sidebar nav");
-    var activo = nav && nav.querySelector(".nav-btn.active");
-    if (!activo || nav.scrollWidth <= nav.clientWidth) return;
-    nav.scrollLeft =
-      activo.offsetLeft - (nav.clientWidth - activo.offsetWidth) / 2;
+  function iniciarMenuMovil() {
+    var barra = document.querySelector(".sidebar");
+    var cabecera = document.querySelector(".topbar");
+    if (!barra || !cabecera) return;
+
+    document.body.classList.add("menu-js");
+    barra.id = barra.id || "menuLateral";
+
+    var boton = document.createElement("button");
+    boton.type = "button";
+    boton.className = "menu-toggle";
+    boton.setAttribute("aria-label", "Abrir menú");
+    boton.setAttribute("aria-expanded", "false");
+    boton.setAttribute("aria-controls", barra.id);
+    boton.innerHTML = "<span></span><span></span><span></span>";
+
+    var destino = cabecera.querySelector(".topbar-right") || cabecera;
+    destino.insertBefore(boton, destino.firstChild);
+
+    function alternar(abrir) {
+      var abierto =
+        typeof abrir === "boolean"
+          ? abrir
+          : !barra.classList.contains("abierto");
+      barra.classList.toggle("abierto", abierto);
+      boton.classList.toggle("activo", abierto);
+      boton.setAttribute("aria-expanded", abierto ? "true" : "false");
+      boton.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
+    }
+    boton.addEventListener("click", function () {
+      alternar();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") alternar(false);
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 900) alternar(false);
+    });
   }
-  window.addEventListener("load", centrarMenuActivo);
-  window.addEventListener("resize", centrarMenuActivo);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", iniciarMenuMovil);
+  } else {
+    iniciarMenuMovil();
+  }
 })();
