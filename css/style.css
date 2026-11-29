@@ -4323,3 +4323,123 @@ body.alto-contraste .filtro-chip.activo {
     transform: none;
   }
 }
+
+/* =========================================================
+   Menú lateral — iconos visibles y menú móvil ordenado
+   ========================================================= */
+.nav-btn {
+  position: relative;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease;
+}
+/* El icono era "inline" y por eso width/height no se aplicaban */
+.nav-btn .ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+.nav-btn .ico::before {
+  display: block;
+}
+.nav-btn.active .ico {
+  color: var(--accent); /* antes era casi negro sobre fondo oscuro */
+}
+.nav-btn:hover {
+  transform: translateX(2px);
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    padding: 16px 16px 18px;
+  }
+  .sidebar nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding-bottom: 0;
+  }
+  .nav-label {
+    grid-column: 1 / -1;
+    margin: 0 4px 2px;
+  }
+  .nav-btn {
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    min-height: 74px;
+    padding: 12px 8px;
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.2;
+    white-space: normal;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+  }
+  .nav-btn:hover {
+    transform: none;
+  }
+  .nav-btn .ico {
+    width: 26px;
+    height: 26px;
+  }
+  .nav-btn .ico::before {
+    width: 24px;
+    height: 24px;
+  }
+  .nav-btn.active {
+    background: rgba(227, 155, 114, 0.2);
+    border-color: var(--accent);
+    box-shadow: none;
+    color: #fff;
+  }
+  /* Páginas de admin: icono arriba, centrado */
+  .nav-btn:not(:has(.ico)) {
+    padding: 48px 8px 12px;
+  }
+  .nav-btn:not(:has(.ico))::after {
+    left: 50%;
+    top: 14px;
+    transform: translateX(-50%);
+  }
+  .account-actions {
+    display: block;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .account-actions .nav-btn {
+    flex-direction: row;
+    min-height: 48px;
+    width: 100%;
+    background: rgba(242, 179, 166, 0.1);
+    border-color: rgba(242, 179, 166, 0.3);
+  }
+  .account-actions .nav-btn:not(:has(.ico)) {
+    padding: 12px 14px 12px 46px;
+  }
+  .account-actions .nav-btn:not(:has(.ico))::after {
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+@media (max-width: 380px) {
+  .nav-btn {
+    font-size: 14px;
+    min-height: 68px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-btn {
+    transition: none;
+  }
+  .nav-btn:hover {
+    transform: none;
+  }
+}
