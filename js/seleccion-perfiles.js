@@ -185,6 +185,7 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             selector.hidden = true;
+            selector.querySelector("#alertBox")?.setAttribute("id", "alertPortal");
             contenedor.hidden = false;
 
             panelAcceso.removeAttribute("aria-labelledby");
@@ -271,6 +272,7 @@ document.addEventListener("DOMContentLoaded", () => {
         contenedor.replaceChildren();
 
         selector.hidden = false;
+        selector.querySelector("#alertPortal")?.setAttribute("id", "alertBox");
 
         panelAcceso.removeAttribute("aria-label");
 
