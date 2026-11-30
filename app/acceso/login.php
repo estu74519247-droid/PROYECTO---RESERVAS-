@@ -9,7 +9,7 @@ if (isset($_SESSION['admin_logged']) && $_SESSION['admin_logged'] === true) {
 }
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    redirigir("admin_login.html");
+    redirigir("inicio.html?perfil=administrador");
 }
 
 $usuario  = trim($_POST['usuario'] ?? '');
@@ -17,7 +17,7 @@ $correo   = trim($_POST['correo'] ?? '');
 $password = trim($_POST['password'] ?? '');
 
 if ($usuario === '' || $correo === '' || $password === '') {
-    redirigir("admin_login.html?error=campos");
+    redirigir("inicio.html?perfil=administrador&error=campos");
 }
 
 // Se admiten varios administradores (tabla `administrador`), con respaldo
@@ -71,4 +71,4 @@ if ($claveOk) {
 }
 
 if ($mysqli) $mysqli->close();
-redirigir("admin_login.html?error=credenciales");
+redirigir("inicio.html?perfil=administrador&error=credenciales");

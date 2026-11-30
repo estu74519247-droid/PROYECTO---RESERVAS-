@@ -4,13 +4,13 @@ session_start();
 require_once __DIR__ . '/../core/file_conexion.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    redirigir("medico_login.html");
+    redirigir("inicio.html?perfil=medico");
 }
 
 $cmpm = trim($_POST['cmpm'] ?? '');
 
 if ($cmpm === '' || !preg_match('/^\d{4,10}$/', $cmpm)) {
-    redirigir("medico_login.html?error=cmp&cmpm=" . urlencode($cmpm));
+    redirigir("inicio.html?perfil=medico&error=cmp&cmpm=" . urlencode($cmpm));
 }
 
 $mysqli = Conectarse();
@@ -25,7 +25,7 @@ $stmt->close();
 
 if (!$medico) {
     $mysqli->close();
-    redirigir("medico_login.html?error=noexiste&cmpm=" . urlencode($cmpm));
+    redirigir("inicio.html?perfil=medico&error=noexiste&cmpm=" . urlencode($cmpm));
 }
 
 session_regenerate_id(true);

@@ -6,17 +6,17 @@ session_start();
 require_once __DIR__ . '/../core/file_conexion.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    redirigir("index.html");
+    redirigir("inicio.html?perfil=paciente");
 }
 
 $dni = trim($_POST['dni'] ?? '');
 $contrasena = trim($_POST['contrasena'] ?? '');
 
 if (!preg_match('/^\d{8}$/', $dni)) {
-    redirigir("index.html?error=dni&dni=" . urlencode($dni));
+    redirigir("inicio.html?perfil=paciente&error=dni&dni=" . urlencode($dni));
 }
 if ($contrasena === '') {
-    redirigir("index.html?error=pass&dni=" . urlencode($dni));
+    redirigir("inicio.html?perfil=paciente&error=pass&dni=" . urlencode($dni));
 }
 
 $mysqli = Conectarse();
@@ -35,7 +35,7 @@ if (!$paciente && $usuarioDirectorio) {
 
 if (!$paciente) {
     $mysqli->close();
-    redirigir("index.html?error=noexiste&dni=" . urlencode($dni));
+    redirigir("inicio.html?perfil=paciente&error=noexiste&dni=" . urlencode($dni));
 }
 
 
@@ -87,7 +87,7 @@ if ($claveOk && !$esHash) {
 
 if (!$claveOk) {
     $mysqli->close();
-    redirigir("index.html?error=pass&dni=" . urlencode($dni));
+    redirigir("inicio.html?perfil=paciente&error=pass&dni=" . urlencode($dni));
 }
 
 session_regenerate_id(true);
