@@ -257,19 +257,19 @@ function administradoresDefecto()
         [
             'usuario' => 'prime',
             'correo' => 'primelab@centrosalud.pe',
-            'contrasena' => password_hash('CLAVE_NUEVA_PRIME', PASSWORD_DEFAULT),
+            'contrasena' => password_hash('pr1m3l4b', PASSWORD_DEFAULT),
             'nombre' => 'Administrador principal'
         ],
         [
             'usuario' => 'admin2',
             'correo' => 'gestion@centrosalud.pe',
-            'contrasena' => password_hash('CLAVE_NUEVA_ADMIN2', PASSWORD_DEFAULT),
+            'contrasena' => password_hash('PrimeLab2026', PASSWORD_DEFAULT),
             'nombre' => 'Coordinación de citas'
         ],
         [
             'usuario' => 'admin3',
             'correo' => 'soporte@centrosalud.pe',
-            'contrasena' => password_hash('CLAVE_NUEVA_ADMIN3', PASSWORD_DEFAULT),
+            'contrasena' => password_hash('PrimeLab2026', PASSWORD_DEFAULT),
             'nombre' => 'Soporte técnico'
         ]
     ];
