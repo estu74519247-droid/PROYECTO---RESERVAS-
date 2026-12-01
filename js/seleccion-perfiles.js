@@ -37,6 +37,13 @@ document.addEventListener("DOMContentLoaded", () => {
       seccion: "ADMIN",
       titulo: "Acceso administrativo — PrimeLab",
     },
+
+    registro: {
+      ruta: "registro.html",
+      pagina: "registro",
+      seccion: "REGISTRO",
+      titulo: "Registrar paciente — PrimeLab",
+    },
   };
 
   let cargando = false;
@@ -58,7 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 3. Detectar la selección de un perfil
 
-  selector.addEventListener("click", (evento) => {
+  panelAcceso.addEventListener("click", (evento) => {
     const opcion = evento.target.closest("[data-perfil]");
 
     if (!opcion) {
@@ -77,7 +84,9 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    ultimoAcceso = opcion;
+    if (selector.contains(opcion)) {
+      ultimoAcceso = opcion;
+    }
 
     // Actualizar la URL sin recargar la página
 
@@ -133,7 +142,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const formulario = document.importNode(formularioOriginal, true);
 
-      // 5. Retirar los antiguos enlaces entre perfiles
+      // 5. Adaptar los enlaces al nuevo portal
 
       const enlacesAnteriores = [
         "index.html",
@@ -145,11 +154,35 @@ document.addEventListener("DOMContentLoaded", () => {
       formulario.querySelectorAll(".login-foot a").forEach((enlace) => {
         const destino = enlace.getAttribute("href");
 
+        // Abrir el registro dentro del portal
+
+        if (destino === "registro.html") {
+          enlace.setAttribute("href", "inicio.html?perfil=registro");
+          enlace.dataset.perfil = "registro";
+          return;
+        }
+
+        // Regresar del registro al formulario del paciente
+
+        if (
+          nombrePerfil === "registro" &&
+          (destino === "index.html" ||
+            destino === "inicio.html?perfil=paciente")
+        ) {
+          enlace.setAttribute("href", "inicio.html?perfil=paciente");
+          enlace.dataset.perfil = "paciente";
+          return;
+        }
+
+        // Eliminar los antiguos enlaces entre perfiles
+
         if (enlacesAnteriores.includes(destino)) {
-          const parrafo = enlace.closest(".login-foot");
+          const parrafo = enlace.closest("p");
 
           if (parrafo) {
             parrafo.remove();
+          } else {
+            enlace.remove();
           }
         }
       });
@@ -210,6 +243,17 @@ document.addEventListener("DOMContentLoaded", () => {
         configurarVerContrasena();
       }
 
+      // Activar las funciones específicas del registro
+
+      if (nombrePerfil === "registro") {
+        if (typeof configurarAutoConsultaDni === "function") {
+          configurarAutoConsultaDni();
+        }
+
+        if (typeof mejorarSelects === "function") {
+          mejorarSelects();
+        }
+      }
       // 10. Facilitar la navegación con teclado
 
       const titulo = formulario.querySelector("h1, h2");

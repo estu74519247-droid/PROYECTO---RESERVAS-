@@ -5,7 +5,7 @@ session_start();
 require_once __DIR__ . '/../core/file_conexion.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    redirigir("registro.html");
+    redirigir("inicio.html?perfil=registro");
 }
 
 $dni       = trim($_POST['dni'] ?? '');
@@ -33,21 +33,21 @@ $params = '&dni=' . urlencode($dni) . '&nomp=' . urlencode($nomp) . '&apep=' . u
 
 $segurosValidos = ['SIS', 'EPS', 'Privado'];
 if ($dni === '' || $nomp === '' || $apep === '' || $telp === '' || $seguro === '') {
-    redirigir("registro.html?error=campos" . $params);
+    redirigir("inicio.html?perfil=registro&error=campos" . $params);
 }
 // Los nombres y apellidos solo pueden contener letras y signos de nombre.
 $patronNombre = "/^[\p{L}\s'’.,\/()\-]+$/u";
 if (!preg_match($patronNombre, $nomp) || !preg_match($patronNombre, $apep)) {
-    redirigir("registro.html?error=nombre" . $params);
+    redirigir("inicio.html?perfil=registro&error=nombre" . $params);
 }
 if (!preg_match('/^\d{8}$/', $dni)) {
-    redirigir("registro.html?error=dni" . $params);
+    redirigir("inicio.html?perfil=registro&error=dni" . $params);
 }
 if (!preg_match('/^\d{9}$/', $telp)) {
-    redirigir("registro.html?error=tel" . $params);
+    redirigir("inicio.html?perfil=registro&error=tel" . $params);
 }
 if ($correo !== '' && !filter_var($correo, FILTER_VALIDATE_EMAIL)) {
-    redirigir("registro.html?error=correo" . $params);
+    redirigir("inicio.html?perfil=registro&error=correo" . $params);
 }
 if (!in_array($seguro, $segurosValidos, true)) {
     $seguro = 'SIS';
@@ -64,7 +64,7 @@ $stmt->close();
 
 if ($existe) {
     $mysqli->close();
-    redirigir("registro.html?error=existe" . $params);
+    redirigir("inicio.html?perfil=registro&error=existe" . $params);
 }
 
 $codp = generarCodigo($mysqli, 'paciente', 'codp', 'PAC');
@@ -78,7 +78,7 @@ $stmt->close();
 
 if (!$ok) {
     $mysqli->close();
-    redirigir("registro.html?error=sistema" . $params);
+    redirigir("inicio.html?perfil=registro&error=sistema" . $params);
 }
 
 session_regenerate_id(true);
