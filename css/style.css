@@ -4013,3 +4013,378 @@ a.summary-card:hover .summary-icon {
     transition: none;
   }
 }
+
+/* =========================================================
+   MEJORAS RESPONSIVE — pegar al final de style.css
+   ========================================================= */
+
+/* Evita desbordes horizontales en toda la página */
+html,
+body {
+  overflow-x: hidden;
+}
+img,
+svg,
+video,
+iframe {
+  max-width: 100%;
+  height: auto;
+}
+.content,
+.content > * {
+  min-width: 0;
+}
+
+/* ---------- Tablet y móvil (hasta 900px): menú en barra ---------- */
+@media (max-width: 900px) {
+  .sidebar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    position: sticky;
+    top: 80px; /* debajo del topbar */
+    z-index: 50;
+  }
+
+  .nav-label {
+    display: none;
+  }
+
+  /* Una sola fila con scroll lateral, sin saltos de línea */
+  .sidebar nav {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 2px 0;
+  }
+  .sidebar nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-btn {
+    flex: 0 0 auto;
+    min-height: 44px; /* tamaño táctil cómodo */
+    padding: 10px 14px;
+    font-size: 15px;
+    white-space: nowrap;
+    overflow: visible;
+    text-overflow: clip;
+  }
+  .nav-btn.active {
+    box-shadow: inset 0 -3px 0 var(--accent);
+  }
+
+  /* Cerrar sesión queda fijo a la derecha, solo el icono */
+  .account-actions {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    flex: 0 0 auto;
+  }
+  .account-actions .nav-btn span:not(.ico) {
+    display: none;
+  }
+  .account-actions .nav-btn {
+    padding: 10px 12px;
+  }
+
+  .content {
+    padding: 20px 16px 36px;
+  }
+
+  .page-heading h1 {
+    font-size: clamp(24px, 6vw, 32px);
+  }
+}
+
+/* ---------- Móvil (hasta 620px) ---------- */
+@media (max-width: 620px) {
+  .topbar {
+    height: 64px;
+    padding: 0 14px;
+    gap: 10px;
+  }
+  .sidebar {
+    top: 64px;
+  }
+
+  .brand-copy small {
+    display: none;
+  } /* deja solo "PrimeLab" */
+  .brand-logo {
+    height: 36px;
+    width: auto;
+  }
+
+  .section-tag {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  /* Botones y formularios a todo el ancho */
+  .button,
+  button[type="submit"] {
+    width: 100%;
+    justify-content: center;
+  }
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  } /* evita el zoom de iOS */
+
+  /* Tablas: scroll horizontal dentro de su caja */
+  .table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .table {
+    min-width: 640px;
+  }
+
+  /* Tarjetas y cuadrículas en una columna */
+  .summary-grid,
+  .stats-grid,
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .site-footer {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+/* ---------- Móvil pequeño (hasta 380px) ---------- */
+@media (max-width: 380px) {
+  .nav-btn {
+    padding: 10px 10px;
+    font-size: 14px;
+    gap: 6px;
+  }
+  .content {
+    padding: 16px 12px 32px;
+  }
+}
+
+/* =========================================================
+   MENÚ DESPLEGABLE (☰) — pantallas de hasta 900px
+   ========================================================= */
+
+/* El botón no existe en escritorio */
+.menu-toggle {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  /* Botón ☰ en el encabezado */
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--teal-900);
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(20, 80, 75, 0.25);
+    flex: 0 0 auto;
+  }
+  .menu-toggle:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Las tres líneas se transforman en una X al abrir */
+  .menu-toggle-lineas,
+  .menu-toggle-lineas::before,
+  .menu-toggle-lineas::after {
+    display: block;
+    width: 22px;
+    height: 2.5px;
+    border-radius: 2px;
+    background: currentColor;
+    transition:
+      transform 0.25s ease,
+      background 0.25s ease;
+  }
+  .menu-toggle-lineas {
+    position: relative;
+  }
+  .menu-toggle-lineas::before,
+  .menu-toggle-lineas::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+  .menu-toggle-lineas::before {
+    top: -7px;
+  }
+  .menu-toggle-lineas::after {
+    top: 7px;
+  }
+  .menu-toggle.abierto .menu-toggle-lineas {
+    background: transparent;
+  }
+  .menu-toggle.abierto .menu-toggle-lineas::before {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .menu-toggle.abierto .menu-toggle-lineas::after {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* Panel del menú: oculto por defecto, cae debajo del encabezado */
+  .sidebar {
+    display: none;
+    position: fixed;
+    top: 64px;
+    left: 0;
+    right: 0;
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    padding: 14px 16px 18px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    z-index: 55;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+    animation: menuBaja 0.22s ease;
+  }
+  .sidebar.menu-abierto {
+    display: flex;
+  }
+
+  @keyframes menuBaja {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Opciones en lista vertical, con icono a la izquierda */
+  .nav-label {
+    display: block;
+    margin: 2px 6px 0;
+  }
+  .sidebar nav {
+    display: grid;
+    flex: none;
+    overflow: visible;
+    gap: 4px;
+  }
+  .nav-btn {
+    flex-direction: row;
+    justify-content: flex-start;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    font-size: 16px;
+  }
+  .nav-btn.active {
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+
+  /* Cerrar sesión con texto, separado abajo */
+  .account-actions {
+    width: 100%;
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .account-actions .nav-btn span:not(.ico) {
+    display: inline;
+  }
+
+  /* El contenido no necesita espacio extra para la barra */
+  .content {
+    padding-top: 20px;
+  }
+}
+
+@media (min-width: 621px) and (max-width: 900px) {
+  .sidebar {
+    top: 80px;
+    max-height: calc(100dvh - 80px);
+  }
+}
+
+/* =========================================================
+   AJUSTES DEL MENÚ DESPLEGABLE
+   ========================================================= */
+
+/* Iconos visibles en la lista */
+.nav-btn .ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+}
+.nav-btn .ico::before {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+/* Encabezado: que el logo y el nombre quepan junto al botón */
+@media (max-width: 900px) {
+  .topbar {
+    gap: 8px;
+  }
+  .brand {
+    min-width: 0;
+    flex: 0 1 auto;
+    gap: 8px;
+  }
+  .brand-copy {
+    min-width: 0;
+  }
+  .brand-copy strong {
+    white-space: nowrap;
+  }
+  .topbar-right {
+    gap: 8px;
+    flex: 0 0 auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand-logo {
+    width: 36px;
+    height: 36px;
+  }
+  .brand-copy strong {
+    font-size: 18px;
+  }
+  .menu-toggle {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+  }
+  .section-tag b {
+    padding: 7px 10px 7px 9px;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+}
+
+/* En móviles muy angostos se oculta el nombre de la sección;
+   el título de la página ya la indica */
+@media (max-width: 340px) {
+  .section-tag {
+    display: none;
+  }
+}
