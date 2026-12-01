@@ -50,14 +50,17 @@
 
             <div class="form-grid-2">
                 <label class="field">
-                    <span>Nombres <span class="hint">(automático)</span></span>
+                    <span>Nombres <span class="hint" id="nompHint">(automático)</span></span>
                     <input type="text" name="nomp" id="nomp" maxlength="40" data-texto="true" data-label="Nombres" placeholder="Se completará con tu DNI" readonly required>
                 </label>
 
                 <label class="field">
-                    <span>Apellidos <span class="hint">(automático)</span></span>
+                    <span>Apellidos <span class="hint" id="apepHint">(automático)</span></span>
                     <input type="text" name="apep" id="apep" maxlength="40" data-texto="true" data-label="Apellidos" placeholder="Se completará con tu DNI" readonly required>
                 </label>
+            </div>
+            <div class="field-help-row">
+                <button type="button" class="button-link" id="btnEditarNombres">Editar nombres manualmente</button>
             </div>
 
             <label class="field">

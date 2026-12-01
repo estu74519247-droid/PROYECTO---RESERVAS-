@@ -1,4 +1,8 @@
 <?php
+@ini_set('display_errors', '0');
+@error_reporting(E_ALL);
+ob_start();
+
 header('Content-Type: application/json; charset=utf-8');
 header('Access-Control-Allow-Origin: *');
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
@@ -25,6 +29,12 @@ function limpiarTexto($texto) {
 }
 
 function responder($ok, $dni, $nombres = '', $apellidos = '', $mensaje = '', $extra = []) {
+    if (ob_get_level() > 0) {
+        @ob_end_clean();
+    }
+    if (!headers_sent()) {
+        header('Content-Type: application/json; charset=utf-8');
+    }
     $out = [
         'ok'        => $ok,
         'dni'       => $dni,

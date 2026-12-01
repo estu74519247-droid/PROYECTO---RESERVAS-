@@ -84,7 +84,12 @@ const MENSAJES_GENERALES = {
  */
 const RUTA_APACHE = (
     window.PRIMELAB_APACHE_URL ||
-    (location.protocol + '//' + location.hostname + '/PrimeLab/')
+    (() => {
+        const segmentos = location.pathname.split('/').filter(Boolean);
+        const idx = segmentos.findIndex(s => /\.(html|php)$/i.test(s));
+        const base = idx > 0 ? segmentos.slice(0, idx).join('/') : (segmentos[0] || 'PrimeLab');
+        return location.protocol + '//' + location.hostname + '/' + base.replace(/^\/+|\/+$/g, '') + '/';
+    })()
 ).replace(/\/+$/, '/');
 
 /** Indica si la página se abrió con un servidor que no ejecuta PHP. */
@@ -317,30 +322,64 @@ async function buscarDni(forzar = false) {
     }
 
     try {
-        const url = (window.RUTA_API_DNI || 'consulta_dni.php') + '?dni=' + encodeURIComponent(dni);
-        const respuesta = await fetch(url, { headers: { 'Accept': 'application/json' } });
+        const base = window.RUTA_API_DNI || 'consulta_dni.php';
+        const candidatos = [base, 'consulta_dni.php', 'app/api/consulta_dni.php', '../api/consulta_dni.php'];
+        const urls = [...new Set(candidatos)].map(r => r + '?dni=' + encodeURIComponent(dni));
 
-        if (!respuesta.ok) {
-            throw new Error('Respuesta ' + respuesta.status);
+        let datos = null;
+        let ultimoError = null;
+        for (const url of urls) {
+            const controlador = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            const timeoutId = controlador ? setTimeout(() => controlador.abort(), 15000) : null;
+            try {
+                const opciones = { headers: { 'Accept': 'application/json' }, cache: 'no-store' };
+                if (controlador) opciones.signal = controlador.signal;
+                const respuesta = await fetch(url, opciones);
+                if (!respuesta.ok) { ultimoError = new Error('Respuesta ' + respuesta.status); continue; }
+                const texto = await respuesta.text();
+                let json = null;
+                try { json = JSON.parse(texto); } catch (_) { json = null; }
+                if (json && typeof json === 'object') { datos = json; break; }
+                ultimoError = new Error('Respuesta no válida del servidor');
+            } catch (e) {
+                ultimoError = e;
+            } finally {
+                if (timeoutId) clearTimeout(timeoutId);
+            }
         }
+        if (!datos) throw ultimoError || new Error('Sin respuesta');
 
-        const datos = await respuesta.json();
+        const nombres = (datos.nombres || '').trim();
+        const apellidos = (datos.apellidos || '').trim();
+        const hintN = document.getElementById('nompHint');
+        const hintA = document.getElementById('apepHint');
+        const btnEditar = document.getElementById('btnEditarNombres');
 
-        if (datos.ok) {
+        if (datos.ok && (nombres !== '' || apellidos !== '')) {
             if (inputNombres) {
-                inputNombres.value = (datos.nombres || '').slice(0, 40);
+                inputNombres.value = nombres.slice(0, 40);
                 inputNombres.readOnly = true;
+                inputNombres.placeholder = 'Se completará con tu DNI';
+                delete inputNombres.dataset.manual;
             }
             if (inputApellidos) {
-                inputApellidos.value = (datos.apellidos || '').slice(0, 40);
+                inputApellidos.value = apellidos.slice(0, 40);
                 inputApellidos.readOnly = true;
+                inputApellidos.placeholder = 'Se completará con tu DNI';
+                delete inputApellidos.dataset.manual;
             }
+            if (hintN) hintN.textContent = '(automático)';
+            if (hintA) hintA.textContent = '(automático)';
+            if (btnEditar) { btnEditar.textContent = 'Editar nombres manualmente'; btnEditar.setAttribute('aria-pressed', 'false'); }
             estado.className = 'field-help success';
-            estado.textContent = 'DNI encontrado: ' + (datos.nombres || '') + ' ' + (datos.apellidos || '');
+            estado.textContent = 'DNI encontrado: ' + nombres + ' ' + apellidos;
             dniConsultado = dni;
         } else {
-            if (inputNombres) inputNombres.readOnly = false;
-            if (inputApellidos) inputApellidos.readOnly = false;
+            if (inputNombres) { inputNombres.readOnly = false; inputNombres.placeholder = 'Escribe aquí'; inputNombres.dataset.manual = '1'; }
+            if (inputApellidos) { inputApellidos.readOnly = false; inputApellidos.placeholder = 'Escribe aquí'; inputApellidos.dataset.manual = '1'; }
+            if (hintN) hintN.textContent = '(manual)';
+            if (hintA) hintA.textContent = '(manual)';
+            if (btnEditar) { btnEditar.textContent = 'Usar autocompletado por DNI'; btnEditar.setAttribute('aria-pressed', 'true'); }
             estado.className = 'field-help error';
             estado.textContent = (datos.mensaje || 'No encontramos datos para ese DNI.') + ' Puedes escribir tus nombres y apellidos manualmente.';
             dniConsultado = '';
@@ -349,8 +388,14 @@ async function buscarDni(forzar = false) {
         dniConsultado = '';
         const inputNombres = document.getElementById('nomp');
         const inputApellidos = document.getElementById('apep');
-        if (inputNombres) inputNombres.readOnly = false;
-        if (inputApellidos) inputApellidos.readOnly = false;
+        const hintN = document.getElementById('nompHint');
+        const hintA = document.getElementById('apepHint');
+        const btnEditar = document.getElementById('btnEditarNombres');
+        if (inputNombres) { inputNombres.readOnly = false; inputNombres.placeholder = 'Escribe aquí'; inputNombres.dataset.manual = '1'; }
+        if (inputApellidos) { inputApellidos.readOnly = false; inputApellidos.placeholder = 'Escribe aquí'; inputApellidos.dataset.manual = '1'; }
+        if (hintN) hintN.textContent = '(manual)';
+        if (hintA) hintA.textContent = '(manual)';
+        if (btnEditar) { btnEditar.textContent = 'Usar autocompletado por DNI'; btnEditar.setAttribute('aria-pressed', 'true'); }
         estado.className = 'field-help error';
         estado.textContent = 'No se pudo consultar el DNI. Revisa tu conexión o escribe tus nombres y apellidos manualmente.';
     } finally {
@@ -376,18 +421,26 @@ function configurarAutoConsultaDni() {
         estado.textContent = 'Escribe tus 8 números y buscaremos tus nombres y apellidos automáticamente. También puedes usar el botón «Buscar DNI».';
     }
 
-    const limpiarNombres = () => {
+    const limpiarNombres = (forzar = false) => {
         const n = document.getElementById('nomp');
         const a = document.getElementById('apep');
-        if (n) { n.value = ''; n.readOnly = true; }
-        if (a) { a.value = ''; a.readOnly = true; }
+        const hintN = document.getElementById('nompHint');
+        const hintA = document.getElementById('apepHint');
+        const btnEditar = document.getElementById('btnEditarNombres');
+        const manual = n?.dataset.manual === '1';
+        if (manual && !forzar) return;
+        if (n) { n.value = ''; n.readOnly = true; n.placeholder = 'Se completará con tu DNI'; delete n.dataset.manual; }
+        if (a) { a.value = ''; a.readOnly = true; a.placeholder = 'Se completará con tu DNI'; delete a.dataset.manual; }
+        if (hintN) hintN.textContent = '(automático)';
+        if (hintA) hintA.textContent = '(automático)';
+        if (btnEditar) { btnEditar.textContent = 'Editar nombres manualmente'; btnEditar.setAttribute('aria-pressed', 'false'); }
     };
 
-    const intentar = (forzar = false, demora = 350) => {
+    const intentar = (forzar = false, demora = 150) => {
         clearTimeout(temporizadorDni);
         const dni = inputDni.value.trim();
         if (dni.length < 8) {
-            if (dniConsultado !== '' || dni.length < 8) {
+            if (dniConsultado !== '') {
                 dniConsultado = '';
                 limpiarNombres();
             }
@@ -403,9 +456,10 @@ function configurarAutoConsultaDni() {
         }
     };
 
-    inputDni.addEventListener('input', () => intentar(false, 350));
+    // Autocompleta nombres y apellidos en cuanto el DNI tiene 8 dígitos.
+    inputDni.addEventListener('input', () => intentar(false, 150));
     inputDni.addEventListener('change', () => intentar(false, 0));
-    inputDni.addEventListener('paste', () => setTimeout(() => intentar(false, 100), 0));
+    inputDni.addEventListener('paste', () => setTimeout(() => intentar(true, 0), 0));
 
     inputDni.addEventListener('blur', () => {
         clearTimeout(temporizadorDni);
@@ -429,9 +483,44 @@ function configurarAutoConsultaDni() {
         }
     }
 
+    const btnEditarNombres = document.getElementById('btnEditarNombres');
+    const setNombresEditables = (editable) => {
+        const nomp = document.getElementById('nomp');
+        const apep = document.getElementById('apep');
+        const nompHint = document.getElementById('nompHint');
+        const apepHint = document.getElementById('apepHint');
+        [nomp, apep].forEach((campo) => {
+            if (!campo) return;
+            campo.readOnly = !editable;
+            campo.placeholder = editable ? 'Escribe aquí' : 'Se completará con tu DNI';
+            if (editable) campo.dataset.manual = '1';
+            else delete campo.dataset.manual;
+        });
+        if (nompHint) nompHint.textContent = editable ? '(manual)' : '(automático)';
+        if (apepHint) apepHint.textContent = editable ? '(manual)' : '(automático)';
+        if (btnEditarNombres) {
+            btnEditarNombres.textContent = editable ? 'Usar autocompletado por DNI' : 'Editar nombres manualmente';
+            btnEditarNombres.setAttribute('aria-pressed', String(editable));
+        }
+    };
+
+    if (btnEditarNombres) {
+        btnEditarNombres.addEventListener('click', () => {
+            const nomp = document.getElementById('nomp');
+            const editable = !!(nomp && nomp.readOnly);
+            setNombresEditables(editable);
+            if (editable) {
+                (document.getElementById('nomp') || inputDni).focus();
+            } else {
+                dniConsultado = '';
+                intentar(true, 0);
+            }
+        });
+    }
+
     // En registro, los nombres se obtienen por DNI: bloquear envío si faltan.
     const form = inputDni.form;
-    if (form && (document.getElementById('nomp')?.hasAttribute('readonly') || document.getElementById('apep')?.hasAttribute('readonly'))) {
+    if (form) {
         form.addEventListener('submit', (e) => {
             const nom = (document.getElementById('nomp')?.value || '').trim();
             const ape = (document.getElementById('apep')?.value || '').trim();
@@ -440,9 +529,10 @@ function configurarAutoConsultaDni() {
                 e.preventDefault();
                 estado.className = 'field-help error';
                 estado.textContent = /^\d{8}$/.test(dni)
-                    ? 'Escribe tu DNI de 8 números y espera a que aparezcan tus nombres. Si no aparecen, escríbelos manualmente.'
+                    ? 'No pudimos completar tus nombres. Puedes escribirlos manualmente con el botón "Editar nombres manualmente".'
                     : 'Escribe tu DNI de 8 números para buscar tus nombres.';
-                inputDni.focus();
+                if (/^\d{8}$/.test(dni)) setNombresEditables(true);
+                (nom ? document.getElementById('apep') : document.getElementById('nomp') || inputDni).focus();
             }
         });
     }
