@@ -4013,3 +4013,1884 @@ a.summary-card:hover .summary-icon {
     transition: none;
   }
 }
+
+/* =========================================================
+   MEJORAS RESPONSIVE — pegar al final de style.css
+   ========================================================= */
+
+/* Evita desbordes horizontales en toda la página */
+html,
+body {
+  overflow-x: clip;
+}
+img,
+svg,
+video,
+iframe {
+  max-width: 100%;
+  height: auto;
+}
+.content,
+.content > * {
+  min-width: 0;
+}
+
+/* ---------- Tablet y móvil (hasta 900px): menú en barra ---------- */
+@media (max-width: 900px) {
+  .sidebar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    position: sticky;
+    top: 80px; /* debajo del topbar */
+    z-index: 50;
+  }
+
+  .nav-label {
+    display: none;
+  }
+
+  /* Una sola fila con scroll lateral, sin saltos de línea */
+  .sidebar nav {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 2px 0;
+  }
+  .sidebar nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-btn {
+    flex: 0 0 auto;
+    min-height: 44px; /* tamaño táctil cómodo */
+    padding: 10px 14px;
+    font-size: 15px;
+    white-space: nowrap;
+    overflow: visible;
+    text-overflow: clip;
+  }
+  .nav-btn.active {
+    box-shadow: inset 0 -3px 0 var(--accent);
+  }
+
+  /* Cerrar sesión queda fijo a la derecha, solo el icono */
+  .account-actions {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    flex: 0 0 auto;
+  }
+  .account-actions .nav-btn span:not(.ico) {
+    display: none;
+  }
+  .account-actions .nav-btn {
+    padding: 10px 12px;
+  }
+
+  .content {
+    padding: 20px 16px 36px;
+  }
+
+  .page-heading h1 {
+    font-size: clamp(24px, 6vw, 32px);
+  }
+}
+
+/* ---------- Móvil (hasta 620px) ---------- */
+@media (max-width: 620px) {
+  .topbar {
+    height: 64px;
+    padding: 0 14px;
+    gap: 10px;
+  }
+  .sidebar {
+    top: 64px;
+  }
+
+  .brand-copy small {
+    display: none;
+  } /* deja solo "PrimeLab" */
+  .brand-logo {
+    height: 36px;
+    width: auto;
+  }
+
+  .section-tag {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  /* Botones y formularios a todo el ancho */
+  .button,
+  button[type="submit"] {
+    width: 100%;
+    justify-content: center;
+  }
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  } /* evita el zoom de iOS */
+
+  /* Tablas: scroll horizontal dentro de su caja */
+  .table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .table {
+    min-width: 640px;
+  }
+
+  /* Tarjetas y cuadrículas en una columna */
+  .summary-grid,
+  .stats-grid,
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .site-footer {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+/* ---------- Móvil pequeño (hasta 380px) ---------- */
+@media (max-width: 380px) {
+  .nav-btn {
+    padding: 10px 10px;
+    font-size: 14px;
+    gap: 6px;
+  }
+  .content {
+    padding: 16px 12px 32px;
+  }
+}
+
+/* =========================================================
+   MENÚ DESPLEGABLE (☰) — pantallas de hasta 900px
+   ========================================================= */
+
+/* El botón no existe en escritorio */
+.menu-toggle {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  /* Botón ☰ en el encabezado */
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--teal-900);
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(20, 80, 75, 0.25);
+    flex: 0 0 auto;
+  }
+  .menu-toggle:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Las tres líneas se transforman en una X al abrir */
+  .menu-toggle-lineas,
+  .menu-toggle-lineas::before,
+  .menu-toggle-lineas::after {
+    display: block;
+    width: 22px;
+    height: 2.5px;
+    border-radius: 2px;
+    background: currentColor;
+    transition:
+      transform 0.25s ease,
+      background 0.25s ease;
+  }
+  .menu-toggle-lineas {
+    position: relative;
+  }
+  .menu-toggle-lineas::before,
+  .menu-toggle-lineas::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+  .menu-toggle-lineas::before {
+    top: -7px;
+  }
+  .menu-toggle-lineas::after {
+    top: 7px;
+  }
+  .menu-toggle.abierto .menu-toggle-lineas {
+    background: transparent;
+  }
+  .menu-toggle.abierto .menu-toggle-lineas::before {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .menu-toggle.abierto .menu-toggle-lineas::after {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* Panel del menú: oculto por defecto, cae debajo del encabezado */
+  .sidebar {
+    display: none;
+    position: fixed;
+    top: 64px;
+    left: 0;
+    right: 0;
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    padding: 14px 16px 18px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    z-index: 55;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+    animation: menuBaja 0.22s ease;
+  }
+  .sidebar.menu-abierto {
+    display: flex;
+  }
+
+  @keyframes menuBaja {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Opciones en lista vertical, con icono a la izquierda */
+  .nav-label {
+    display: block;
+    margin: 2px 6px 0;
+  }
+  .sidebar nav {
+    display: grid;
+    flex: none;
+    overflow: visible;
+    gap: 4px;
+  }
+  .nav-btn {
+    flex-direction: row;
+    justify-content: flex-start;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    font-size: 16px;
+  }
+  .nav-btn.active {
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+
+  /* Cerrar sesión con texto, separado abajo */
+  .account-actions {
+    width: 100%;
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .account-actions .nav-btn span:not(.ico) {
+    display: inline;
+  }
+
+  /* El contenido no necesita espacio extra para la barra */
+  .content {
+    padding-top: 20px;
+  }
+}
+
+@media (min-width: 621px) and (max-width: 900px) {
+  .sidebar {
+    top: 80px;
+    max-height: calc(100dvh - 80px);
+  }
+}
+
+/* =========================================================
+   AJUSTES DEL MENÚ DESPLEGABLE
+   ========================================================= */
+
+/* Iconos visibles en la lista */
+.nav-btn .ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+}
+.nav-btn .ico::before {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+/* Encabezado: que el logo y el nombre quepan junto al botón */
+@media (max-width: 900px) {
+  .topbar {
+    gap: 8px;
+  }
+  .brand {
+    min-width: 0;
+    flex: 0 1 auto;
+    gap: 8px;
+  }
+  .brand-copy {
+    min-width: 0;
+  }
+  .brand-copy strong {
+    white-space: nowrap;
+  }
+  .topbar-right {
+    gap: 8px;
+    flex: 0 0 auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand-logo {
+    width: 36px;
+    height: 36px;
+  }
+  .brand-copy strong {
+    font-size: 18px;
+  }
+  .menu-toggle {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+  }
+  .section-tag b {
+    padding: 7px 10px 7px 9px;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+}
+
+/* En móviles muy angostos se oculta el nombre de la sección;
+   el título de la página ya la indica */
+@media (max-width: 340px) {
+  .section-tag {
+    display: none;
+  }
+}
+
+/* =========================================================
+   ESCRITORIO: columna del menú continua + Cerrar sesión
+   ========================================================= */
+@media (min-width: 901px) {
+  /* La columna izquierda se pinta completa, aunque la página sea larga */
+  .app-layout {
+    background: linear-gradient(90deg, #0b2f2c 0 270px, transparent 270px);
+  }
+  .sidebar {
+    background:
+      radial-gradient(
+        circle at 15% 0%,
+        rgba(47, 143, 131, 0.45),
+        transparent 42%
+      ),
+      linear-gradient(180deg, var(--teal-900) 0%, #0b2f2c 100%);
+  }
+}
+
+/* Botón de cerrar sesión con mejor presencia (todas las pantallas) */
+.account-actions {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+.account-actions .nav-btn-danger {
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  color: #ffd2c7;
+  background: rgba(242, 179, 166, 0.1);
+  border: 1px solid rgba(242, 179, 166, 0.35);
+  border-radius: 14px;
+  font-weight: 700;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.15s ease;
+}
+.account-actions .nav-btn-danger:hover {
+  background: rgba(242, 179, 166, 0.2);
+  border-color: rgba(242, 179, 166, 0.6);
+  color: #fff;
+}
+.account-actions .nav-btn-danger:active {
+  transform: scale(0.98);
+}
+.account-actions .nav-btn-danger:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (min-width: 901px) {
+  .app-layout {
+    align-items: start;
+  }
+  .sidebar {
+    position: sticky;
+    top: 80px; /* altura del encabezado */
+    height: calc(100dvh - 80px);
+    align-self: start;
+  }
+}
+
+/* =========================================================
+   RESERVAR CITA — RESPONSIVE MÓVIL
+   ========================================================= */
+@media (max-width: 620px) {
+  /* ---- Pasos: una sola fila compacta; solo el activo muestra texto ---- */
+  .steps {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+    margin-bottom: 18px;
+  }
+  .step {
+    flex: 0 0 auto;
+    padding: 6px;
+    gap: 8px;
+    font-size: 15px;
+  }
+  .step > span:not(.step-dot) {
+    display: none;
+  } /* oculta el texto */
+  .step.active {
+    padding: 6px 14px 6px 6px;
+  }
+  .step.active > span:not(.step-dot) {
+    display: inline;
+  }
+  .step:not(:last-child)::after {
+    width: 14px;
+    left: calc(100% + 4px);
+  }
+
+  /* ---- Formularios y filtros ---- */
+  .filter-bar,
+  .filter-bar.compact {
+    gap: 12px;
+  }
+  .filter-bar input,
+  .filter-bar select,
+  .filter-bar .select-boton {
+    font-size: 16px;
+    min-height: 50px;
+    text-overflow: ellipsis;
+  }
+  .filter-bar input::placeholder {
+    font-size: 15px;
+  }
+
+  /* ---- Tarjetas de centros ---- */
+  .center-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .center-card {
+    padding: 18px 16px;
+  }
+  .center-card .button,
+  .center-card a.button {
+    width: 100%;
+    min-height: 50px;
+  }
+
+  /* ---- Botón de accesibilidad: círculo pequeño, no tapa el contenido ---- */
+  .boton-accesibilidad {
+    width: 52px;
+    height: 52px;
+    min-height: 0;
+    padding: 0;
+    justify-content: center;
+    font-size: 0; /* oculta el texto, deja el icono ♿ */
+  }
+  .boton-accesibilidad span {
+    font-size: 24px;
+    line-height: 1;
+  }
+  .barra-accesibilidad {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  /* Deja espacio al final para que el botón nunca tape el último elemento */
+  .content {
+    padding-bottom: 88px;
+  }
+}
+
+/* =========================================================
+   PANEL DE INICIO (PACIENTE) — RESPONSIVE MÓVIL
+   ========================================================= */
+@media (max-width: 620px) {
+  /* ---- Encabezado de página ---- */
+  .page-heading {
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .page-heading h1 {
+    font-size: clamp(26px, 8vw, 32px);
+    line-height: 1.15;
+  }
+  .page-heading .muted {
+    font-size: 16px;
+  }
+
+  /* ---- Banner principal ---- */
+  .dashboard-banner {
+    padding: 24px 18px;
+    border-radius: 22px;
+    gap: 18px;
+  }
+  .banner-copy h2 {
+    font-size: clamp(24px, 7vw, 30px);
+  }
+  .banner-copy p {
+    font-size: 16.5px;
+    max-width: none;
+  }
+
+  .banner-actions {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .banner-actions .button {
+    width: 100%;
+    min-height: 52px;
+    justify-content: center;
+    font-size: 17px;
+  }
+  /* El botón principal se ve claro sobre el fondo verde */
+  .dashboard-banner .button.primary {
+    background: linear-gradient(135deg, #f0a67a, #e08a5c);
+    color: #2a1a10;
+    border-color: transparent;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+  }
+
+  /* Ticket de la cuenta regresiva: sin ancho mínimo */
+  .mini-ticket {
+    min-width: 0;
+    width: 100%;
+  }
+
+  /* ---- Tarjetas de resumen: 3 en una fila compacta ---- */
+  .dashboard-overview {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .summary-card {
+    padding: 12px 10px;
+    min-height: 0;
+    text-align: center;
+  }
+  .summary-card .summary-icon {
+    position: static; /* el icono deja de flotar a la derecha */
+    width: 34px;
+    height: 34px;
+    margin: 0 auto 6px;
+  }
+  .summary-card .summary-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+  .summary-label {
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+  }
+  .summary-count {
+    font-size: 28px;
+    margin: 2px 0;
+  }
+  .summary-details {
+    font-size: 12.5px;
+  }
+
+  /* ---- Sin citas pendientes ---- */
+  .empty-state {
+    padding: 22px 16px;
+    gap: 14px;
+  }
+  .empty-illustration {
+    flex: 0 0 auto;
+    width: 96px;
+    height: 96px;
+  }
+  .empty-copy {
+    min-width: 0;
+    width: 100%;
+  }
+  .empty-copy .panel-title {
+    font-size: 20px;
+  }
+  .empty-copy .muted {
+    font-size: 15.5px;
+    overflow-wrap: anywhere;
+  }
+  .empty-copy .button {
+    width: 100%;
+    min-height: 50px;
+  }
+
+  /* ---- Próxima cita ---- */
+  .panel {
+    padding: 18px 16px;
+    border-radius: 20px;
+  }
+  .panel-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .panel-head-right {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+/* Pantallas muy angostas: tarjetas de resumen en 1 fila de 3 más compactas */
+@media (max-width: 360px) {
+  .summary-count {
+    font-size: 24px;
+  }
+  .summary-label {
+    font-size: 9.5px;
+  }
+  .summary-details {
+    font-size: 11.5px;
+  }
+}
+
+@media (max-width: 620px) {
+  .dashboard-overview .summary-card,
+  .dashboard-overview .summary-card:last-child:nth-child(odd) {
+    grid-column: auto; /* anula el "ancho completo" de la última tarjeta */
+    width: auto;
+    min-width: 0;
+  }
+
+  /* Que el texto largo ("Citas totales") no rompa la tarjeta */
+  .summary-label {
+    white-space: nowrap;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+  .summary-details {
+    white-space: nowrap;
+  }
+}
+
+/* =========================================================
+   TABLAS COMO TARJETAS EN MÓVIL (solo tablas con .table-cards)
+   ========================================================= */
+@media (max-width: 1100px) {
+  .table-cards {
+    min-width: 0 !important;
+    border: 0;
+  }
+  .table-cards thead {
+    display: none;
+  } /* los títulos pasan a cada fila */
+  .table-cards,
+  .table-cards tbody,
+  .table-cards tr,
+  .table-cards td {
+    display: block;
+    width: 100%;
+  }
+
+  .table-cards tr {
+    background: #fff;
+    border: 1px solid var(--blue-200);
+    border-radius: 16px;
+    padding: 6px 14px 14px;
+    margin-bottom: 14px;
+    box-shadow: 0 6px 18px rgba(20, 80, 75, 0.07);
+  }
+  .table-cards tbody tr:hover {
+    background: #fff;
+  }
+
+  .table-cards td {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--blue-100);
+    text-align: right;
+    line-height: 1.4;
+  }
+  .table-cards td:last-child {
+    border-bottom: 0;
+  }
+
+  /* Título de cada dato a la izquierda */
+  .table-cards td[data-label]::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    max-width: 42%;
+    text-align: left;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--teal-800);
+    padding-top: 3px;
+  }
+
+  /* Código como encabezado de la tarjeta */
+  .table-cards td[data-label="Código"] {
+    padding-top: 12px;
+    font-weight: 700;
+  }
+
+  .table-cards .medico-inline {
+    justify-content: flex-end;
+    text-align: right;
+  }
+
+  /* Botón de acción a todo el ancho */
+  .table-cards td.actions-cell {
+    display: block;
+    padding-top: 14px;
+  }
+  .table-cards td.actions-cell::before {
+    display: none;
+  }
+  .table-cards td.actions-cell .button {
+    width: 100%;
+    min-height: 48px;
+    justify-content: center;
+  }
+
+  /* Mensaje de "sin citas" */
+  .table-cards td.table-empty {
+    display: block;
+    text-align: center;
+  }
+  .table-cards td.table-empty::before {
+    display: none;
+  }
+  .table-cards tr:has(.table-empty) {
+    padding: 6px;
+  }
+}
+
+@media (max-width: 700px) {
+  .table-cards td > span:not(.code):not(.medico-inline):not(.status-badge) {
+    display: block;
+    text-align: right;
+    min-width: 0;
+  }
+}
+
+@media (min-width: 560px) and (max-width: 700px) {
+  .table-cards tr {
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Tablet / pantallas medianas: tarjetas en 2 columnas */
+@media (min-width: 701px) and (max-width: 1100px) {
+  .table-cards tbody {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    align-items: start;
+  }
+  .table-cards tr {
+    margin-bottom: 0;
+  }
+  .table-cards tr:has(.table-empty) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 1100px) {
+  .table-cards .medico-inline {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+  .table-cards .medico-inline > span:last-child {
+    text-align: right;
+    min-width: 0;
+  }
+}
+
+/* =========================================================
+   TABLAS COMO TARJETAS: 701px a 1100px (2 columnas)
+   Bloque autosuficiente, va al final del archivo
+   ========================================================= */
+@media (min-width: 701px) and (max-width: 1440px) {
+  .table-cards {
+    min-width: 0 !important;
+    border: 0;
+  }
+  .table-cards thead {
+    display: none;
+  }
+  .table-cards,
+  .table-cards tbody,
+  .table-cards tr,
+  .table-cards td {
+    display: block;
+    width: 100%;
+  }
+
+  .table-cards tbody {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    align-items: start;
+  }
+  .table-cards tr {
+    background: #fff;
+    border: 1px solid var(--blue-200);
+    border-radius: 16px;
+    padding: 6px 14px 14px;
+    margin: 0;
+    box-shadow: 0 6px 18px rgba(20, 80, 75, 0.07);
+  }
+  .table-cards tbody tr:hover {
+    background: #fff;
+  }
+  .table-cards tr:has(.table-empty) {
+    grid-column: 1 / -1;
+  }
+
+  .table-cards td {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--blue-100);
+    text-align: right;
+    line-height: 1.4;
+  }
+  .table-cards td:last-child {
+    border-bottom: 0;
+  }
+
+  .table-cards td[data-label]::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    max-width: 42%;
+    text-align: left;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--teal-800);
+    padding-top: 3px;
+  }
+  .table-cards td > span:not(.code):not(.medico-inline):not(.status-badge) {
+    display: block;
+    text-align: right;
+    min-width: 0;
+  }
+  .table-cards .medico-inline {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    text-align: right;
+  }
+  .table-cards td.actions-cell {
+    display: block;
+    padding-top: 14px;
+  }
+  .table-cards td.actions-cell::before {
+    display: none;
+  }
+  .table-cards td.actions-cell .button {
+    width: 100%;
+    min-height: 48px;
+    justify-content: center;
+  }
+  .table-cards td.table-empty {
+    display: block;
+    text-align: center;
+  }
+  .table-cards td.table-empty::before {
+    display: none;
+  }
+}
+
+/* Tabla normal (pantallas anchas): alinear la columna Acción */
+@media (min-width: 1441px) {
+  .table td.actions-cell {
+    display: table-cell; /* vuelve a ser una celda normal y alinea las líneas */
+    vertical-align: top;
+    white-space: nowrap; /* "Ver ticket" en una sola línea */
+  }
+  .table td.actions-cell .button {
+    display: inline-flex;
+    white-space: nowrap;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+/* Resumen con 4 tarjetas (Consultas médicas): cuadrícula 2 x 2 */
+@media (max-width: 620px) {
+  .dashboard-overview:has(> :nth-child(4)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .dashboard-overview:has(> :nth-child(4)) .summary-label,
+  .dashboard-overview:has(> :nth-child(4)) .summary-details {
+    white-space: normal; /* el texto largo pasa a una segunda línea */
+    line-height: 1.25;
+  }
+  .dashboard-overview:has(> :nth-child(4)) .summary-label {
+    font-size: 10.5px;
+  }
+  .dashboard-overview:has(> :nth-child(4)) .summary-details {
+    font-size: 12.5px;
+  }
+}
+
+/* Detalle clínico dentro de la tarjeta */
+@media (max-width: 1280px) {
+  .table-cards td[data-label="Diagnóstico e indicaciones"] {
+    display: block !important;
+    text-align: left;
+  }
+  .table-cards td[data-label="Diagnóstico e indicaciones"]::before {
+    display: block;
+    max-width: none;
+    margin-bottom: 8px;
+  }
+  .table-cards .consulta-detalle {
+    text-align: left;
+  }
+}
+
+/* Resumen con 4 tarjetas: 2 x 2 en pantallas medianas y pequeñas */
+@media (max-width: 900px) {
+  .dashboard-overview:has(> :nth-child(4)) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .dashboard-overview:has(> :nth-child(4)) .summary-card {
+    grid-column: auto;
+    min-width: 0;
+  }
+}
+
+/* Pantallas anchas: las 4 en una sola fila */
+@media (min-width: 901px) {
+  .dashboard-overview:has(> :nth-child(4)) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* =========================================================
+   MI PERFIL — responsive
+   ========================================================= */
+
+/* El valor de la primera celda (DNI / Teléfono): texto normal, sin barra */
+.data-grid > div:nth-child(1) > strong {
+  align-self: flex-start;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  font-size: inherit;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 900px) {
+  .data-grid div,
+  .data-grid > div {
+    min-height: 0;
+    padding: 12px 14px;
+  }
+}
+
+@media (max-width: 620px) {
+  /* Datos en 2 columnas cuando son cortos; los largos ocupan toda la fila */
+  .data-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .data-grid > div:nth-child(1),
+  .data-grid > div:nth-child(5),
+  .data-grid > div:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .data-grid div > span {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+  .data-grid strong {
+    font-size: 16px;
+    line-height: 1.3;
+  }
+
+  .panel-title {
+    font-size: 20px;
+  }
+  .list-h {
+    font-size: 17px;
+  }
+
+  /* Botones y formulario de edición */
+  #btnEditarPerfil {
+    width: 100%;
+  }
+  .ticket-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ticket-actions .button {
+    width: 100%;
+    min-height: 50px;
+    justify-content: center;
+  }
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  /* Zona de eliminar cuenta */
+  .danger-zone .form-stack {
+    max-width: none !important;
+  }
+  .danger-zone .button.danger {
+    width: 100%;
+    min-height: 50px;
+  }
+}
+
+/* Teléfonos muy angostos: una sola columna */
+@media (max-width: 380px) {
+  .data-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   MI PERFIL — ajustes finales (móvil)
+   ========================================================= */
+@media (max-width: 620px) {
+  /* Sin cortes de palabra con guion */
+  .data-grid strong {
+    hyphens: none;
+    overflow-wrap: break-word;
+  }
+
+  /* --- Datos personales: Fecha de nacimiento + Distrito van juntos --- */
+  .panel > .data-grid > div:nth-child(5) {
+    order: 7;
+  } /* Dirección */
+  .panel > .data-grid > div:nth-child(7) {
+    order: 8;
+    grid-column: 1 / -1;
+  } /* Registrado */
+
+  /* --- Contacto y cobertura --- */
+  #perfilVista .data-grid > div:nth-child(1),
+  #perfilVista .data-grid > div:nth-child(2),
+  #perfilVista .data-grid > div:nth-child(5) {
+    grid-column: 1 / -1;
+  } /* Teléfono, Correo, Contraseña */
+  #perfilVista .data-grid > div:nth-child(3),
+  #perfilVista .data-grid > div:nth-child(4) {
+    grid-column: auto;
+  } /* Seguro + Costo en pareja */
+
+  /* Correo: una línea si cabe; si no, se corta donde sea necesario */
+  #vistaCorreo {
+    font-size: 15px;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* =========================================================
+   MI PERFIL — diseño renovado
+   ========================================================= */
+
+/* ---- Tarjeta de perfil ---- */
+.perfil-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 26px 28px;
+  margin-bottom: 20px;
+  border-radius: 24px;
+  color: #f4efe3;
+  background:
+    radial-gradient(
+      circle at 90% 0%,
+      rgba(227, 155, 114, 0.35),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 10% 100%,
+      rgba(47, 143, 131, 0.55),
+      transparent 50%
+    ),
+    linear-gradient(135deg, var(--teal-900), #0b2f2c);
+  box-shadow: 0 18px 40px rgba(14, 58, 55, 0.25);
+}
+.perfil-hero-avatar {
+  flex: 0 0 auto;
+  width: 84px;
+  height: 84px;
+  border-radius: 24px;
+  display: grid;
+  place-items: center;
+  font:
+    800 38px "Sora",
+    sans-serif;
+  color: #2a1a10;
+  background: linear-gradient(135deg, #f0a67a, #d9784b);
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.3),
+    inset 0 0 0 3px rgba(255, 255, 255, 0.35);
+}
+.perfil-hero-info {
+  min-width: 0;
+}
+.perfil-hero-info h2 {
+  margin: 0;
+  font:
+    800 clamp(22px, 4vw, 30px)/1.15 "Sora",
+    sans-serif;
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+.perfil-hero-info p {
+  margin: 4px 0 12px;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+  color: rgba(244, 239, 227, 0.78);
+}
+.perfil-hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.perfil-tag {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #2a1a10;
+  background: #f4c9ae;
+}
+.perfil-tag-suave {
+  color: #f4efe3;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+/* ---- Listas con icono ---- */
+.perfil-lista {
+  list-style: none;
+  margin: 14px 0 18px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+}
+.perfil-lista li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  min-width: 0;
+  background: #fff;
+  border: 1px solid var(--blue-100);
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(20, 80, 75, 0.05);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+.perfil-lista li:hover {
+  transform: translateY(-2px);
+  border-color: var(--blue-300);
+  box-shadow: 0 10px 22px rgba(20, 80, 75, 0.1);
+}
+.perfil-ico {
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  color: var(--teal-800);
+  background: linear-gradient(135deg, var(--blue-100), var(--blue-50));
+  border: 1px solid var(--blue-200);
+}
+.perfil-ico svg {
+  width: 21px;
+  height: 21px;
+}
+.perfil-lista li > div {
+  min-width: 0;
+}
+.perfil-lista small {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+.perfil-lista b {
+  display: block;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--teal-900);
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+.perfil-lista b.vacio {
+  color: var(--muted-2);
+  font-weight: 600;
+  font-style: italic;
+}
+
+/* ---- Móvil ---- */
+@media (max-width: 620px) {
+  .perfil-hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 24px 18px;
+    gap: 14px;
+  }
+  .perfil-hero-avatar {
+    width: 76px;
+    height: 76px;
+    font-size: 34px;
+  }
+  .perfil-hero-tags {
+    justify-content: center;
+  }
+
+  .perfil-lista {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .perfil-lista li {
+    padding: 12px 14px;
+    gap: 12px;
+  }
+  .perfil-ico {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .perfil-lista li {
+    transition: none;
+  }
+  .perfil-lista li:hover {
+    transform: none;
+  }
+}
+
+/* =========================================================
+   PANEL DEL MÉDICO — responsive
+   ========================================================= */
+
+/* ---- Perfil del médico ---- */
+.medico-resumen {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 18px;
+  background: linear-gradient(135deg, var(--blue-50), #fff);
+  border: 1px solid var(--blue-100);
+  border-radius: 18px;
+}
+.medico-resumen > div {
+  min-width: 0;
+}
+.medico-resumen strong {
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+}
+
+/* ---- Citas desplegables: indicador de apertura (todas las pantallas) ---- */
+.cita-gestion-card > summary {
+  list-style: none;
+  position: relative;
+}
+.cita-gestion-card > summary::-webkit-details-marker {
+  display: none;
+}
+.cita-gestion-card > summary::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin-top: -7px;
+  border-right: 2.5px solid var(--teal-800);
+  border-bottom: 2.5px solid var(--teal-800);
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+.cita-gestion-card[open] > summary::after {
+  transform: rotate(-135deg);
+  margin-top: -2px;
+}
+.cita-gestion-card > summary {
+  padding-right: 26px;
+}
+
+@media (max-width: 900px) {
+  .page-heading h1 {
+    font-size: clamp(24px, 6.5vw, 32px);
+  }
+  .medico-resumen {
+    max-width: none !important;
+  }
+}
+
+@media (max-width: 620px) {
+  /* Perfil: foto arriba, datos centrados */
+  .medico-resumen {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px 16px;
+    gap: 12px;
+  }
+  .medico-resumen strong {
+    font-size: 19px !important;
+  }
+
+  /* Datos del médico en 2 columnas; los largos ocupan toda la fila */
+  .medico-resumen + .data-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .medico-resumen + .data-grid > div {
+    min-height: 0;
+    padding: 12px 14px;
+  }
+  .medico-resumen + .data-grid > div:nth-child(4),   /* Especialidad */
+  .medico-resumen + .data-grid > div:nth-child(7) {
+    /* Correo */
+    grid-column: 1 / -1;
+  }
+  .medico-resumen + .data-grid strong {
+    font-size: 16px;
+    overflow-wrap: anywhere;
+    hyphens: none;
+  }
+
+  /* Resumen: 6 tarjetas en 2 columnas, compactas */
+  .dashboard-overview:has(> :nth-child(6)) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .dashboard-overview:has(> :nth-child(6)) .summary-card {
+    grid-column: auto;
+    padding: 12px;
+    min-width: 0;
+  }
+  .dashboard-overview:has(> :nth-child(6)) .summary-label {
+    white-space: normal;
+    font-size: 10.5px;
+  }
+  .dashboard-overview:has(> :nth-child(6)) .summary-count {
+    font-size: 30px;
+  }
+
+  /* ---- Citas desplegables ---- */
+  .cita-gestion-card {
+    padding: 12px 14px !important;
+    border-radius: 16px !important;
+    box-shadow: 0 6px 16px rgba(20, 80, 75, 0.07);
+  }
+  .cita-gestion-card > summary {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+  }
+  .cita-gestion-card > summary > div {
+    width: 100%;
+  }
+  .cita-gestion-card > summary > div:first-child {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+  }
+  .cita-gestion-card > summary > div:first-child strong {
+    margin-left: 0 !important;
+  }
+  .cita-gestion-card > summary > div:last-child {
+    justify-content: space-between;
+  }
+
+  /* Datos dentro de la cita: una columna */
+  .cita-gestion-card .data-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .cita-gestion-card .data-grid > div {
+    min-height: 0;
+    padding: 10px 12px;
+    grid-column: auto !important;
+  }
+
+  /* Formularios internos */
+  .cita-gestion-card .form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .cita-gestion-card textarea,
+  .cita-gestion-card input,
+  .cita-gestion-card select {
+    font-size: 16px;
+  }
+  .cita-gestion-card .ticket-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .cita-gestion-card .ticket-actions .button {
+    width: 100%;
+    min-height: 50px;
+    justify-content: center;
+    white-space: normal;
+    text-align: center;
+  }
+  .cita-gestion-card form[style*="background"] {
+    padding: 12px !important;
+  }
+}
+
+/* Datos del médico: orden limpio en 2 columnas */
+@media (max-width: 620px) {
+  .medico-resumen + .data-grid > div:nth-child(n) {
+    grid-column: auto; /* anula los "ancho completo" heredados */
+  }
+  .medico-resumen + .data-grid > div:nth-child(7) {
+    grid-column: 1 / -1; /* Correo: fila completa */
+  }
+}
+
+/* Resumen con 6 tarjetas: 3 x 2 en pantallas medianas */
+@media (min-width: 621px) and (max-width: 1280px) {
+  .dashboard-overview:has(> :nth-child(6)) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .dashboard-overview:has(> :nth-child(6)) .summary-card {
+    grid-column: auto;
+    min-width: 0;
+  }
+}
+
+/* Pantallas anchas: las 6 en una sola fila */
+@media (min-width: 1281px) {
+  .dashboard-overview:has(> :nth-child(6)) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+/* =========================================================
+   PANEL DEL MÉDICO — diseño renovado
+   ========================================================= */
+
+/* Foto del médico en la tarjeta de presentación */
+.perfil-hero-foto {
+  flex: 0 0 auto;
+  width: 104px;
+  height: 104px;
+  border-radius: 28px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  border: 3px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+}
+.perfil-hero-foto img,
+.perfil-hero-foto svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.perfil-hero-info p {
+  letter-spacing: 0.02em;
+  font-size: 17px;
+  margin-bottom: 4px;
+}
+.perfil-hero-info .perfil-hero-sub {
+  font-size: 14px;
+  font-weight: 400;
+  margin: 0 0 12px;
+  opacity: 0.85;
+}
+
+/* Fila que ocupa todo el ancho (Correo) */
+.perfil-lista .perfil-ancho {
+  grid-column: 1 / -1;
+}
+
+/* ---- Tarjetas de resumen con color por estado ---- */
+.dashboard-overview:has(> :nth-child(6)) .summary-card {
+  position: relative;
+  border-top: 4px solid var(--blue-300);
+}
+.dashboard-overview:has(> :nth-child(6)) .summary-card:nth-child(2) {
+  border-top-color: #e39b72;
+} /* pendientes */
+.dashboard-overview:has(> :nth-child(6)) .summary-card:nth-child(3) {
+  border-top-color: #2f8f83;
+} /* atendidas */
+.dashboard-overview:has(> :nth-child(6)) .summary-card:nth-child(4) {
+  border-top-color: #d9a441;
+} /* extendidas */
+.dashboard-overview:has(> :nth-child(6)) .summary-card:nth-child(5) {
+  border-top-color: #6f8fd0;
+} /* reprogramadas */
+.dashboard-overview:has(> :nth-child(6)) .summary-card:nth-child(6) {
+  border-top-color: #c9584c;
+} /* canceladas */
+
+/* ---- Citas: franja de color según el estado ---- */
+.cita-gestion-card {
+  border-left: 5px solid var(--blue-300) !important;
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+.cita-gestion-card:hover {
+  box-shadow: 0 10px 24px rgba(20, 80, 75, 0.12);
+}
+.cita-gestion-card[open] {
+  box-shadow: 0 14px 30px rgba(20, 80, 75, 0.14);
+  border-color: var(--blue-300) !important;
+}
+.cita-gestion-card:has(.status-pending) {
+  border-left-color: #e39b72 !important;
+}
+.cita-gestion-card:has(.status-done) {
+  border-left-color: #2f8f83 !important;
+}
+.cita-gestion-card:has(.status-cancel) {
+  border-left-color: #c9584c !important;
+}
+
+/* Cabecera de la cita más legible */
+.cita-gestion-card > summary .code {
+  font-weight: 700;
+}
+.cita-gestion-card > summary strong {
+  color: var(--teal-900);
+}
+
+/* Bloque de reprogramación diferenciado */
+.cita-gestion-card form[style*="background"] {
+  border: 1px dashed var(--blue-300) !important;
+  background: linear-gradient(135deg, #f8fbfa, #fff) !important;
+  border-radius: 14px !important;
+}
+
+@media (max-width: 620px) {
+  .perfil-hero-foto {
+    width: 92px;
+    height: 92px;
+    border-radius: 26px;
+  }
+  .perfil-hero-info p {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cita-gestion-card {
+    transition: none;
+  }
+}
+
+/* =========================================================
+   ADMINISTRACIÓN — diseño y responsive
+   ========================================================= */
+
+/* ---- Filtros: en una fila en escritorio ---- */
+.filter-bar.compact {
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: #fff;
+  border: 1px solid var(--blue-100);
+  box-shadow: 0 8px 22px rgba(20, 80, 75, 0.06);
+  align-items: end;
+}
+
+/* ---- Buscador de la tabla ---- */
+.admin-panel .panel-head {
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.admin-panel .table-search {
+  flex: 1 1 260px;
+  max-width: 340px;
+  padding-left: 42px;
+  background: #fffefb
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314504b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E")
+    no-repeat 13px center / 20px;
+}
+
+/* ---- Botones de acción ---- */
+.actions-cell .accion-form {
+  display: inline-block;
+  margin: 0;
+}
+.actions-cell {
+  gap: 8px;
+}
+
+/* ---- Estados con color dentro de la tabla ---- */
+.admin-panel .table tbody tr:hover {
+  background: var(--blue-50);
+}
+
+/* ---- Pantallas medianas y pequeñas ---- */
+@media (max-width: 900px) {
+  .filter-bar.compact {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 620px) {
+  .admin-panel .panel-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .admin-panel .table-search {
+    max-width: none;
+    flex: none;
+    width: 100%;
+  }
+}
+
+/* Tarjetas de citas del administrador */
+@media (max-width: 1440px) {
+  /* Las 11 filas ya van en tarjeta; la cabecera de cada una destaca el código */
+  #tablaAdmin tr {
+    overflow: hidden;
+    border-left: 5px solid var(--blue-300);
+  }
+  #tablaAdmin tr:has(.status-pending) {
+    border-left-color: #e39b72;
+  }
+  #tablaAdmin tr:has(.status-done) {
+    border-left-color: #2f8f83;
+  }
+  #tablaAdmin tr:has(.status-cancel) {
+    border-left-color: #c9584c;
+  }
+
+  /* Botones Atendida / Cancelar: lado a lado, a ancho completo */
+  #tablaAdmin td.actions-cell {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 14px;
+  }
+  #tablaAdmin td.actions-cell::before {
+    display: none;
+  }
+  #tablaAdmin td.actions-cell .accion-form {
+    flex: 1 1 140px;
+    display: block;
+  }
+  #tablaAdmin td.actions-cell .accion-form .button {
+    width: 100%;
+    min-height: 48px;
+    justify-content: center;
+  }
+  #tablaAdmin td.actions-cell > .muted {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* =========================================================
+   ADMIN · Historial: tarjetas también entre 1441px y 1700px
+   (3 por fila). Desde 1701px se ve la tabla completa.
+   ========================================================= */
+@media (min-width: 1441px) and (max-width: 1999px) {
+  #tablaAdmin {
+    min-width: 0 !important;
+    width: 100% !important;
+    border: 0 !important;
+    display: block !important;
+  }
+  #tablaAdmin thead {
+    display: none !important;
+  }
+  #tablaAdmin tbody {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    align-items: start;
+  }
+  #tablaAdmin tr {
+    display: block !important;
+    width: auto !important;
+    background: #fff;
+    border: 1px solid var(--blue-200);
+    border-left: 5px solid var(--blue-300);
+    border-radius: 16px;
+    padding: 6px 14px 14px;
+    margin: 0;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(20, 80, 75, 0.07);
+  }
+  #tablaAdmin tr:has(.status-pending) {
+    border-left-color: #e39b72;
+  }
+  #tablaAdmin tr:has(.status-done) {
+    border-left-color: #2f8f83;
+  }
+  #tablaAdmin tr:has(.status-cancel) {
+    border-left-color: #c9584c;
+  }
+  #tablaAdmin tr:has(.table-empty) {
+    grid-column: 1 / -1;
+  }
+  #tablaAdmin tbody tr:hover {
+    background: #fff;
+  }
+
+  #tablaAdmin td {
+    display: flex !important;
+    width: auto !important;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--blue-100);
+    text-align: right;
+    line-height: 1.4;
+  }
+  #tablaAdmin td:last-child {
+    border-bottom: 0;
+  }
+
+  #tablaAdmin td[data-label]::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    max-width: 42%;
+    text-align: left;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--teal-800);
+    padding-top: 3px;
+  }
+  #tablaAdmin td > span:not(.code):not(.medico-inline):not(.status-badge) {
+    display: block;
+    text-align: right;
+    min-width: 0;
+  }
+  #tablaAdmin .medico-inline {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    text-align: right;
+  }
+  #tablaAdmin td.actions-cell {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 14px;
+  }
+  #tablaAdmin td.actions-cell::before {
+    display: none;
+  }
+  #tablaAdmin td.actions-cell .accion-form {
+    flex: 1 1 120px;
+    display: block;
+  }
+  #tablaAdmin td.actions-cell .accion-form .button {
+    width: 100%;
+    min-height: 46px;
+    justify-content: center;
+  }
+  #tablaAdmin td.actions-cell > .muted {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* Desde 1701px: tabla completa, más compacta para que quepan las 11 columnas */
+@media (min-width: 2000px) {
+  #tablaAdmin th,
+  #tablaAdmin td {
+    padding: 12px 10px;
+  }
+  #tablaAdmin td.actions-cell {
+    display: table-cell;
+    white-space: nowrap;
+    vertical-align: top;
+  }
+  #tablaAdmin td.actions-cell .accion-form {
+    display: inline-block;
+  }
+  #tablaAdmin td.actions-cell .button {
+    white-space: nowrap;
+  }
+}
+
+/* Menú del administrador: sin iconos sueltos */
+.nav-btn:not(:has(.ico))::after,
+.nav-btn:not(:has(.ico))::before {
+  display: none !important;
+  content: none !important;
+}
+.nav-btn:not(:has(.ico)) {
+  padding-left: 14px; /* quita el espacio reservado para el icono */
+}
