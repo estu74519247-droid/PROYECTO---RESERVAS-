@@ -26,14 +26,37 @@ $mysqli = ConectarseOpcional();
 $admin  = $mysqli ? buscarAdministrador($mysqli, $usuario, $correo) : null;
 
 $claveOk = false;
+
 if ($admin) {
-    $guardada = (string) ($admin['contrasena'] ?? '');
-    if (strpos($guardada, '$2y$') === 0 || strpos($guardada, '$argon2') === 0) {
+    $guardada = (string)($admin['contrasena'] ?? '');
+
+    $esHash = (
+        strpos($guardada, '$2y$') === 0 ||
+        strpos($guardada, '$argon2') === 0
+    );
+
+    if ($esHash) {
         $claveOk = password_verify($password, $guardada);
     } else {
-        $claveOk = hash_equals($guardada, $password);
+        // Compatibilidad temporal con contraseñas antiguas.
+        $claveOk = ($guardada !== '' && hash_equals($guardada, $password));
+    }
+
+    // Si ingresó correctamente con una contraseña antigua,
+    // se convierte automáticamente a un hash seguro.
+    if ($claveOk && !$esHash) {
+        $nuevoHash = password_hash($password, PASSWORD_DEFAULT);
+
+        $stmt = $mysqli->prepare(
+            "UPDATE administrador SET contrasena = ? WHERE usuario = ?"
+        );
+
+        $stmt->bind_param("ss", $nuevoHash, $admin['usuario']);
+        $stmt->execute();
+        $stmt->close();
     }
 }
+
 
 if ($claveOk) {
     session_regenerate_id(true);

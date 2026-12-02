@@ -175,6 +175,9 @@ function asegurarEsquemaPaciente($mysqli)
         $mysqli,
         "ALTER TABLE paciente MODIFY contrasena VARCHAR(255) DEFAULT NULL"
     );
+
+    // (antes estaba suelto fuera de la función: línea 177)
+    primelab_query($mysqli, "ALTER TABLE paciente MODIFY contrasena VARCHAR(255) DEFAULT NULL");
 }
 /**
  * Auto-reparación del esquema de `cita` y `cita_historial`.
@@ -235,6 +238,9 @@ function asegurarAdministradores($mysqli)
     ");
     if (!$ok) return;
 
+    // (antes estaba suelto fuera de la función: línea 252)
+    primelab_query($mysqli, "ALTER TABLE administrador MODIFY contrasena VARCHAR(255) NOT NULL");
+
     $res = primelab_query($mysqli, "SELECT COUNT(*) AS n FROM administrador");
     $n = $res ? (int) $res->fetch_assoc()['n'] : 0;
     if ($n > 0) return;
@@ -261,19 +267,19 @@ function administradoresDefecto()
         [
             'usuario' => 'prime',
             'correo' => 'primelab@centrosalud.pe',
-            'contrasena' => password_hash('CLAVE_NUEVA_PRIME', PASSWORD_DEFAULT),
+            'contrasena' => password_hash('pr1m3l4b', PASSWORD_DEFAULT),
             'nombre' => 'Administrador principal'
         ],
         [
             'usuario' => 'admin2',
             'correo' => 'gestion@centrosalud.pe',
-            'contrasena' => password_hash('CLAVE_NUEVA_ADMIN2', PASSWORD_DEFAULT),
+            'contrasena' => password_hash('PrimeLab2026', PASSWORD_DEFAULT),
             'nombre' => 'Coordinación de citas'
         ],
         [
             'usuario' => 'admin3',
             'correo' => 'soporte@centrosalud.pe',
-            'contrasena' => password_hash('CLAVE_NUEVA_ADMIN3', PASSWORD_DEFAULT),
+            'contrasena' => password_hash('PrimeLab2026', PASSWORD_DEFAULT),
             'nombre' => 'Soporte técnico'
         ]
     ];
@@ -311,7 +317,6 @@ function buscarAdministrador($mysqli, $usuario, $correo)
 
     return null;
 }
-
 
 /**
  * Carga la copia local de `usuarios.json` incluida en el proyecto.
@@ -521,8 +526,8 @@ function crearPacienteDesdeApi($mysqli, array $usuario)
     $codp = generarCodigo($mysqli, 'paciente', 'codp', 'PAC');
     $seguro = 'SIS';
     $fechareg = date('Y-m-d');
-    $contrasena = $dni;
-
+    $contrasena = password_hash($dni, PASSWORD_DEFAULT);
+    
     $stmt = $mysqli->prepare("INSERT INTO paciente (codp, nomp, apep, dni, telp, correo, contrasena, seguro, fechareg) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
     $stmt->bind_param("sssssssss", $codp, $nomp, $apep, $dni, $telpDb, $correoDb, $contrasena, $seguro, $fechareg);
     $ok = $stmt->execute();
