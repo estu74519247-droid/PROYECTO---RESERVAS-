@@ -218,11 +218,11 @@ if ($proxima) {
                 <svg class="empty-illustration" viewBox="0 0 120 120" aria-hidden="true">
                     <defs>
                         <linearGradient id="egrad" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0" stop-color="#38a395" />
-                            <stop offset="1" stop-color="#14504b" />
+                            <stop offset="0" stop-color="var(--blue-500)" />
+                            <stop offset="1" stop-color="var(--blue-800)" />
                         </linearGradient>
                     </defs>
-                    <circle cx="60" cy="60" r="56" fill="#e6f4f1" />
+                    <circle cx="60" cy="60" r="56" fill="var(--blue-100)" />
                     <rect x="26" y="32" width="68" height="62" rx="10" fill="#fff" stroke="url(#egrad)"
                         stroke-width="4" />
                     <path d="M26 50h68" stroke="url(#egrad)" stroke-width="4" />

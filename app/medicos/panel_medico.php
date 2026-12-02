@@ -352,7 +352,7 @@ $motivosReprog = [
                 <p class="table-empty">No tienes citas asignadas.</p>
                 <?php else: while ($c = $citas->fetch_assoc()): ?>
                 <details class="cita-gestion-card"
-                    style="border:1px solid var(--line,#d8e2e0); border-radius:14px; padding:14px 16px; margin-bottom:12px; background:#fff;">
+                    style="border:1px solid var(--line,#d5deef); border-radius:14px; padding:14px 16px; margin-bottom:12px; background:var(--white);">
                     <summary
                         style="cursor:pointer; list-style:none; display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; justify-content:space-between;">
                         <div>
@@ -390,7 +390,7 @@ $motivosReprog = [
                         </div>
 
                         <form method="POST" action="panel_medico.php" class="form-stack"
-                            style="border-top:1px solid var(--line,#e6eeee); padding-top:12px;">
+                            style="border-top:1px solid var(--line,#d5deef); padding-top:12px;">
                             <input type="hidden" name="accion" value="guardar_atencion">
                             <input type="hidden" name="codci" value="<?= e($c['codci']) ?>">
                             <h3 class="list-h" style="margin:0;">Registro de atención</h3>
@@ -431,7 +431,7 @@ $motivosReprog = [
                         </form>
 
                         <form method="POST" action="panel_medico.php" class="form-stack"
-                            style="border-top:1px dashed var(--line,#d8e2e0); padding-top:12px; background:#f8fbfa; border-radius:10px; padding:12px;">
+                            style="border-top:1px dashed var(--line,#d5deef); padding-top:12px; background:var(--blue-50); border-radius:10px; padding:12px;">
                             <input type="hidden" name="accion" value="reprogramar">
                             <input type="hidden" name="codci" value="<?= e($c['codci']) ?>">
                             <h3 class="list-h" style="margin:0;">Reprogramar cita (misma paciente y mismo médico)</h3>

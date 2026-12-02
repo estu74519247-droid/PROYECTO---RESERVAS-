@@ -1,6 +1,13 @@
 DirectoryIndex index.php
 AcceptPathInfo Off
+Options -Indexes
+
+<FilesMatch "(?i)^(\.|config\.local\.php$|usuarios_primelab\.xlsx$)">
+    Require all denied
+</FilesMatch>
 
 RewriteEngine On
+# Archivos internos consumidos por PHP; nunca se sirven directamente.
+RewriteRule ^(?:app|BD|datos|API_Citas_Medicas|Doc_PDF|tests|\.[^/]+)(?:/|$) - [F,NC]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^[a-z_]+\.(php|html)$ index.php [END,NC]
