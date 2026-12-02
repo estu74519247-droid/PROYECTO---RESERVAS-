@@ -1,24 +1,30 @@
-/* css/style.css — PrimeLab (tema teal/cream, reconstruido) */
+/* css/style.css — PrimeLab: paleta azul de la referencia del proyecto. */
 
 :root {
-  --teal-900: #0e3a37;
-  --teal-800: #14504b;
-  --teal-700: #1b5e57;
-  --blue-800: #14504b;
-  --blue-600: #24736a;
-  --blue-500: #2f8f83;
-  --blue-300: #7fc1b8;
-  --blue-200: #bfe3de;
-  --blue-100: #e6f4f1;
-  --blue-50: #f2faf8;
-  --accent: #e39b72;
-  --cream: #fbf8f1;
+  /* Seis colores de marca, del fondo más claro al azul principal. */
+  --blue-50: #f0f3fa;
+  --blue-100: #d5deef;
+  --blue-200: #b1c9ef;
+  --blue-300: #8aaee0;
+  --blue-500: #638ecb;
+  --blue-800: #395886;
+  --blue-600: var(--blue-800);
+
+  /* Alias para conservar las reglas existentes sin cambiar su estructura. */
+  --teal-900: var(--blue-800);
+  --teal-800: var(--blue-800);
+  --teal-700: var(--blue-800);
+  --accent: var(--blue-200);
+  --cream: var(--blue-50);
   --white: #ffffff;
-  --ink: #183231;
-  --ink-soft: #2b4b49;
-  --muted: #5f7471;
-  --muted-2: #7b8f8c;
-  --line: rgba(20, 80, 75, 0.14);
+  --ink: var(--blue-800);
+  --ink-soft: var(--blue-800);
+  --muted: var(--blue-800);
+  --muted-2: var(--blue-800);
+  --line: var(--blue-100);
+  --logo-tone: hue-rotate(45deg) saturate(0.65);
+
+  /* Colores semánticos: no confundir una acción normal con una alerta. */
   --danger: #a33a30;
   --danger-bg: #fdeceb;
   --danger-bd: #f3c2bc;
@@ -28,8 +34,8 @@
   --warning: #8a5a12;
   --warning-bg: #fff4de;
   --warning-bd: #efd3a3;
-  --shadow: 0 12px 30px rgba(20, 80, 75, 0.1);
-  --shadow-soft: 0 6px 16px rgba(20, 80, 75, 0.08);
+  --shadow: 0 12px 30px rgba(57, 88, 134, 0.1);
+  --shadow-soft: 0 6px 16px rgba(57, 88, 134, 0.08);
   --radius: 14px;
 }
 
