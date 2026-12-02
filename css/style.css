@@ -5894,3 +5894,157 @@ iframe {
 .nav-btn:not(:has(.ico)) {
   padding-left: 14px; /* quita el espacio reservado para el icono */
 }
+
+/* =========================================================
+   ADMIN · Consultas — tarjetas
+   ========================================================= */
+
+/* Franja de color por estado en cada tarjeta */
+@media (max-width: 1440px) {
+  .table-cards tr:has(.status-pending) {
+    border-left: 5px solid #e39b72;
+  }
+  .table-cards tr:has(.status-done) {
+    border-left: 5px solid #2f8f83;
+  }
+  .table-cards tr:has(.status-cancel) {
+    border-left: 5px solid #c9584c;
+  }
+
+  /* El detalle clínico ocupa toda la tarjeta y se lee a la izquierda */
+  .table-cards td[data-label="Detalle clínico"] {
+    display: block !important;
+    text-align: left;
+  }
+  .table-cards td[data-label="Detalle clínico"]::before {
+    display: block;
+    max-width: none;
+    margin-bottom: 8px;
+  }
+  .table-cards td[data-label="Detalle clínico"] .consulta-detalle {
+    text-align: left;
+  }
+}
+
+/* =========================================================
+   ADMIN · Médicos (y formularios del administrador)
+   ========================================================= */
+
+/* Que ningún campo se salga de su tarjeta */
+.form-stack,
+.form-grid-2,
+.field {
+  min-width: 0;
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Botones Editar / Eliminar de las tarjetas (admin) */
+@media (max-width: 1440px) {
+  .table-cards td.acciones-doble {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 14px;
+  }
+  .table-cards td.acciones-doble::before {
+    display: none;
+  }
+  .table-cards td.acciones-doble > .button,
+  .table-cards td.acciones-doble .accion-form {
+    flex: 1 1 130px;
+    display: block;
+    margin: 0;
+  }
+  .table-cards td.acciones-doble .button {
+    width: 100%;
+    min-height: 48px;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 620px) {
+  /* Formularios: campos y botones a todo el ancho */
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .form-stack .ticket-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .form-stack .ticket-actions .button {
+    width: 100%;
+    min-height: 50px;
+    justify-content: center;
+  }
+}
+
+/* =========================================================
+   ADMIN · Centros y especialidades
+   ========================================================= */
+
+/* Las dos columnas se apilan en pantallas medianas y pequeñas */
+.two-col {
+  min-width: 0;
+}
+.two-col > * {
+  min-width: 0;
+}
+
+@media (max-width: 1100px) {
+  .two-col {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 18px;
+  }
+}
+
+/* Lista de especialidades: filas limpias con botón Editar a la derecha */
+.timeline {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.timeline li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 10px 14px;
+  background: var(--blue-50);
+  border: 1px solid var(--blue-100);
+  border-radius: 12px;
+  line-height: 1.35;
+}
+.timeline li .link-inline {
+  margin-left: auto;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--teal-800);
+  background: #fff;
+  border: 1px solid var(--blue-200);
+  text-decoration: none;
+}
+.timeline li .link-inline:hover {
+  background: var(--blue-100);
+}
+
+/* Dirección y Distrito apilados en móvil (ya cubierto por .form-grid-2),
+   y botones de formulario a todo el ancho */
+@media (max-width: 620px) {
+  .panel > .form-stack > .button,
+  .panel .form-stack > button[type="submit"] {
+    width: 100%;
+    min-height: 50px;
+    justify-content: center;
+  }
+}
