@@ -29,6 +29,15 @@ const MENSAJES = {
     pass: "La contraseña no es correcta. Recuerda que la contraseña inicial de tu cuenta es tu DNI.",
     noexiste:
       "No encontramos una cuenta con ese DNI. Regístrate para crear tu perfil.",
+    nombre: "El nombre no coincide con el DNI ingresado. Verifica tus datos e intenta nuevamente.",
+  },
+  acceso_paciente: {
+    dni: "El DNI debe tener exactamente 8 dígitos numéricos.",
+    noexiste: "No encontramos una cuenta con ese DNI. Regístrate para crear tu perfil.",
+    nombre: "El nombre no coincide con el DNI ingresado. Verifica tus datos e intenta nuevamente.",
+    campos: "Completa los datos requeridos. El correo es obligatorio.",
+    correo: "Ingresa un correo electrónico válido.",
+    correo_duplicado: "Ese correo ya está registrado en otra cuenta.",
   },
   medico_login: {
     cmp: "Ingresa un número de CMP válido.",
@@ -181,24 +190,17 @@ function mostrarMensajeUrl() {
   box.className = "alert show " + (tipo === "success" ? "success" : "error");
 
   // Restaura los valores enviados por el formulario (si existen).
-  [
-    "dni",
-    "telp",
-    "correo",
-    "nomp",
-    "apep",
-    "usuario",
-    "seguro",
-    "cmpm",
-  ].forEach((nombre) => {
+  ["dni", "telp", "correo", "nomp", "apep", "usuario", "seguro", "cmpm", "nombre", "edad", "direccion"].forEach((nombre) => {
     const valor = params.get(nombre);
-    const campo = document.querySelector('[name="' + nombre + '"]');
-    if (valor !== null && campo && !campo.value) {
-      campo.value = valor;
-      if (campo.tagName === "SELECT") {
-        campo.dispatchEvent(new Event("change", { bubbles: true }));
+    if (valor === null) return;
+    document.querySelectorAll('[name="' + nombre + '"]').forEach((campo) => {
+      if (!campo.value) {
+        campo.value = valor;
+        if (campo.tagName === "SELECT") {
+          campo.dispatchEvent(new Event("change", { bubbles: true }));
+        }
       }
-    }
+    });
   });
 }
 
@@ -360,6 +362,12 @@ async function buscarDni(forzar = false) {
         inputApellidos.value = (datos.apellidos || "").slice(0, 40);
         inputApellidos.readOnly = true;
       }
+      const inputEdad = document.getElementById("edad");
+      const inputDireccion = document.getElementById("direccion");
+      const inputCorreo = document.getElementById("correo");
+      if (inputEdad) { inputEdad.value = (datos.edad || "").slice(0, 3); inputEdad.readOnly = !!datos.edad; }
+      if (inputDireccion) { inputDireccion.value = (datos.direccion || "").slice(0, 120); inputDireccion.readOnly = !!datos.direccion; }
+      if (inputCorreo && datos.correo && !inputCorreo.value) { inputCorreo.value = (datos.correo || "").slice(0, 80); }
       estado.className = "field-help success";
       estado.textContent =
         "DNI encontrado: " +
@@ -370,21 +378,29 @@ async function buscarDni(forzar = false) {
     } else {
       if (inputNombres) inputNombres.readOnly = false;
       if (inputApellidos) inputApellidos.readOnly = false;
+      const inputEdad = document.getElementById("edad");
+      const inputDireccion = document.getElementById("direccion");
+      if (inputEdad) inputEdad.readOnly = false;
+      if (inputDireccion) inputDireccion.readOnly = false;
       estado.className = "field-help error";
       estado.textContent =
         (datos.mensaje || "No encontramos datos para ese DNI.") +
-        " Puedes escribir tus nombres y apellidos manualmente.";
+        " Puedes completar los datos manualmente.";
       dniConsultado = "";
     }
   } catch (error) {
     dniConsultado = "";
     const inputNombres = document.getElementById("nomp");
     const inputApellidos = document.getElementById("apep");
+    const inputEdad = document.getElementById("edad");
+    const inputDireccion = document.getElementById("direccion");
     if (inputNombres) inputNombres.readOnly = false;
     if (inputApellidos) inputApellidos.readOnly = false;
+    if (inputEdad) inputEdad.readOnly = false;
+    if (inputDireccion) inputDireccion.readOnly = false;
     estado.className = "field-help error";
     estado.textContent =
-      "No se pudo consultar el DNI. Revisa tu conexión o escribe tus nombres y apellidos manualmente.";
+      "No se pudo consultar el DNI. Revisa tu conexión o completa los datos manualmente.";
   } finally {
     consultaDniEnCurso = false;
     if (boton) {
@@ -412,14 +428,12 @@ function configurarAutoConsultaDni() {
   const limpiarNombres = () => {
     const n = document.getElementById("nomp");
     const a = document.getElementById("apep");
-    if (n) {
-      n.value = "";
-      n.readOnly = true;
-    }
-    if (a) {
-      a.value = "";
-      a.readOnly = true;
-    }
+    const edad = document.getElementById("edad");
+    const dir = document.getElementById("direccion");
+    if (n) { n.value = ""; n.readOnly = true; }
+    if (a) { a.value = ""; a.readOnly = true; }
+    if (edad) { edad.value = ""; edad.readOnly = true; }
+    if (dir) { dir.value = ""; dir.readOnly = true; }
   };
 
   const intentar = (forzar = false, demora = 350) => {
@@ -838,6 +852,7 @@ function configurarSaltarContenido() {
   document.body.insertBefore(enlace, document.body.firstChild);
 }
 
+<<<<<<< HEAD
 document.addEventListener("DOMContentLoaded", () => {
   configurarEntorno();
   mostrarMensajeUrl();
@@ -849,6 +864,18 @@ document.addEventListener("DOMContentLoaded", () => {
   configurarVerContrasena();
   configurarSaltarContenido();
   configurarMenuMovil();
+=======
+document.addEventListener('DOMContentLoaded', () => {
+    configurarEntorno();
+    mostrarMensajeUrl();
+    configurarCamposNumericos();
+    configurarCamposTexto();
+    configurarAutoConsultaDni();
+    mejorarSelects();
+    
+    configurarVerContrasena();
+    configurarSaltarContenido();
+>>>>>>> 9612e58 (Elimina el botón de accesibilidad)
 });
 
 /** Botón ☰ que abre y cierra el menú lateral en pantallas pequeñas. */

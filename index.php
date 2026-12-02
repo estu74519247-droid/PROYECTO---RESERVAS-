@@ -8,6 +8,7 @@ $rutas = [
 
     'login.php'          => 'acceso/login.php',
     'login_paciente.php' => 'acceso/login_paciente.php',
+    'acceso_paciente.php'=> 'acceso/acceso_paciente.php',
     'login_medico.php'   => 'acceso/login_medico.php',
     'registro.php'       => 'acceso/registro.php',
     'logout.php'         => 'acceso/logout.php',
