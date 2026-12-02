@@ -790,8 +790,9 @@ function configurarAccesibilidad() {
     '<button type="button" class="acc-opcion acc-ancho" data-accion="contraste" aria-pressed="false">Alto contraste</button>' +
     '<button type="button" class="acc-opcion acc-ancho" data-accion="reiniciar">Restablecer</button>' +
     "</div>" +
-    '<button type="button" class="boton-accesibilidad" id="btnAccesibilidad" aria-expanded="false" aria-controls="panelAccesibilidad">' +
-    '<span aria-hidden="true">♿</span> Accesibilidad' +
+    '<button type="button" class="boton-accesibilidad" id="btnAccesibilidad" aria-label="Accesibilidad" aria-expanded="false" aria-controls="panelAccesibilidad">' +
+        '<span aria-hidden="true">♿</span>' +
+        '<span class="acc-texto">Accesibilidad</span>' +
     "</button>";
   document.body.appendChild(barra);
 
