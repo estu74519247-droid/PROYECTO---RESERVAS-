@@ -8,6 +8,13 @@ $paciente = pacienteActual($mysqli);
 if (!$paciente) { $mysqli->close(); redirigir("index.html?msg=sesion"); }
 
 $codigo = trim($_GET['codigo'] ?? '');
+$desde = $_GET['desde'] ?? '';
+$estadoLista = $_GET['estado'] ?? '';
+[$volverUrl, $volverTexto] = match ($desde) {
+    'consultas' => ['consultas.php', 'Volver a consultas'],
+    'inicio' => ['panel.php', 'Volver al inicio'],
+    default => ['mis_citas.php' . (in_array($estadoLista, ['pendiente', 'atendida'], true) ? '?estado=' . $estadoLista : ''), 'Volver a mis citas'],
+};
 $stmt = $mysqli->prepare("
     SELECT c.codci, c.fechaci, c.horaci, c.estado, c.motivo, c.costo, c.fechareg, c.observaciones,
            c.diagnostico, c.indicaciones, c.reprogramada_de, c.motivo_reprogramacion,
@@ -30,7 +37,7 @@ $mysqli->close();
 
 if (!$cita) {
     flash('error', 'No se encontró la cita solicitada.');
-    redirigir("mis_citas.php");
+    redirigir($volverUrl);
 }
 
 $nombreCompleto = $cita['nomp'] . ' ' . $cita['apep'];
@@ -66,10 +73,10 @@ $inicial = mb_strtoupper(mb_substr($cita['nomp'], 0, 1, 'UTF-8'), 'UTF-8');
         </div>
         <nav>
             <p class="nav-label">Paciente</p>
-            <a href="panel.php" class="nav-btn"><span class="ico">🏠</span><span>Inicio</span></a>
+            <a href="panel.php" class="nav-btn<?= $desde === 'inicio' ? ' active' : '' ?>"><span class="ico">🏠</span><span>Inicio</span></a>
             <a href="reservar.php" class="nav-btn"><span class="ico">📅</span><span>Reservar cita</span></a>
-            <a href="mis_citas.php" class="nav-btn active"><span class="ico">🗂</span><span>Mis citas</span></a>
-            <a href="consultas.php" class="nav-btn"><span class="ico">🩺</span><span>Consultas</span></a>
+            <a href="mis_citas.php" class="nav-btn<?= $volverTexto === 'Volver a mis citas' ? ' active' : '' ?>"><span class="ico">🗂</span><span>Mis citas</span></a>
+            <a href="consultas.php" class="nav-btn<?= $desde === 'consultas' ? ' active' : '' ?>"><span class="ico">🩺</span><span>Consultas</span></a>
             <a href="perfil.php" class="nav-btn"><span class="ico">👤</span><span>Mi perfil</span></a>
         </nav>
         <div class="account-actions">
@@ -87,6 +94,9 @@ $inicial = mb_strtoupper(mb_substr($cita['nomp'], 0, 1, 'UTF-8'), 'UTF-8');
             <p class="muted">Presenta este comprobante el día de tu atención.</p>
         </div>
 
+        <?php if (!empty($cita['diagnostico']) || !empty($cita['indicaciones']) || !empty($cita['observaciones'])): ?>
+        <div data-ajustes-lectura></div>
+        <?php endif; ?>
         <section class="ticket-card">
             <div class="ticket-encabezado">
                 <div class="ticket-marca solo-impresion">
@@ -143,8 +153,8 @@ $inicial = mb_strtoupper(mb_substr($cita['nomp'], 0, 1, 'UTF-8'), 'UTF-8');
             <?php endif; ?>
             <p class="ticket-nota solo-impresion">Presenta este comprobante el día de tu atención.</p>
             <div class="ticket-actions">
-                <button type="button" class="button primary" onclick="window.print()">Imprimir ticket</button>
-                <a href="mis_citas.php" class="button secondary">Volver a mis citas</a>
+                <button type="button" class="button primary" onclick="window.print()">Imprimir comprobante</button>
+                <a href="<?= e($volverUrl) ?>" class="link-inline"><?= e($volverTexto) ?></a>
             </div>
         </section>
     </main>

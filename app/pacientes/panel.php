@@ -165,7 +165,7 @@ if ($proxima) {
                     <strong class="summary-count" data-contar="<?= (int)$total ?>"><?= (int)$total ?></strong>
                     <span class="summary-details">registradas</span>
                 </a>
-                <a href="mis_citas.php" class="summary-card summary-pend">
+                <a href="mis_citas.php?estado=pendiente" class="summary-card summary-pend">
                     <span class="summary-icon" aria-hidden="true">
                         <svg viewBox="0 0 24 24">
                             <circle cx="12" cy="12" r="10" />
@@ -176,7 +176,7 @@ if ($proxima) {
                     <strong class="summary-count" data-contar="<?= (int)$pendientes ?>"><?= (int)$pendientes ?></strong>
                     <span class="summary-details">por atender</span>
                 </a>
-                <a href="mis_citas.php" class="summary-card summary-ok">
+                <a href="mis_citas.php?estado=atendida" class="summary-card summary-ok">
                     <span class="summary-icon" aria-hidden="true">
                         <svg viewBox="0 0 24 24">
                             <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
@@ -195,7 +195,7 @@ if ($proxima) {
                     <h2 class="panel-title">Próxima cita pendiente</h2>
                     <div class="panel-head-right">
                         <span class="countdown-badge"><?= e($cuenta) ?></span>
-                        <a href="ticket.php?codigo=<?= e($proxima['codci']) ?>" class="link-inline">Ver ticket</a>
+                        <a href="ticket.php?codigo=<?= e($proxima['codci']) ?>&amp;desde=inicio" class="link-inline">Ver comprobante</a>
                     </div>
                 </div>
                 <div class="data-grid">
@@ -234,7 +234,6 @@ if ($proxima) {
                 <div class="empty-copy">
                     <h2 class="panel-title">No tienes citas pendientes</h2>
                     <p class="muted">Cuando reserves una cita aparecerá aquí con su información.</p>
-                    <a href="reservar.php" class="button primary">Reservar ahora</a>
                 </div>
             </section>
             <?php endif; ?>

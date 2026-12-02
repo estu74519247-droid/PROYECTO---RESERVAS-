@@ -8,6 +8,9 @@ $paciente = pacienteActual($mysqli);
 if (!$paciente) { $mysqli->close(); redirigir("index.html?msg=sesion"); }
 
 $codp = $paciente['codp'];
+$estados = ['pendiente' => 'Citas pendientes', 'atendida' => 'Citas atendidas'];
+$estado = $_GET['estado'] ?? '';
+if (!is_string($estado) || !isset($estados[$estado])) $estado = '';
 $stmt = $mysqli->prepare("
     SELECT c.codci, c.fechaci, c.horaci, c.estado, c.motivo, c.costo, c.fechareg, c.observaciones,
            c.diagnostico, c.indicaciones, c.reprogramada_de, c.motivo_reprogramacion,
@@ -17,10 +20,10 @@ $stmt = $mysqli->prepare("
     JOIN centro ce ON ce.codce = c.codce
     JOIN medico m ON m.codm = c.codm
     JOIN especialidad e ON e.codesp = m.codesp
-    WHERE c.codp = ?
+     WHERE c.codp = ? AND (? = '' OR c.estado = ?)
     ORDER BY c.fechaci DESC, c.horaci DESC
 ");
-$stmt->bind_param("s", $codp);
+$stmt->bind_param("sss", $codp, $estado, $estado);
 $stmt->execute();
 $citas = $stmt->get_result();
 $mysqli->close();
@@ -95,8 +98,10 @@ function badgeEstado($estado) {
 
             <section class="panel">
                 <div class="panel-head">
-                    <h2 class="panel-title">Listado de citas</h2>
-                    <a href="reservar.php" class="button secondary">Nueva cita</a>
+                    <h2 class="panel-title"><?= e($estados[$estado] ?? 'Listado de citas') ?></h2>
+                    <?php if ($estado !== ''): ?>
+                    <a href="mis_citas.php" class="link-inline">Ver todas las citas</a>
+                    <?php endif; ?>
                 </div>
                 <div class="table-responsive">
                     <table class="table table-cards">
@@ -115,7 +120,7 @@ function badgeEstado($estado) {
                         <tbody>
                             <?php if ($citas->num_rows === 0): ?>
                             <tr>
-                                <td colspan="8" class="table-empty">Aún no tienes citas registradas.</td>
+                                <td colspan="8" class="table-empty"><?= $estado !== '' ? 'No tienes citas con este estado.' : 'Aún no tienes citas registradas.' ?></td>
                             </tr>
                             <?php else: ?>
                             <?php while ($c = $citas->fetch_assoc()): ?>
@@ -132,8 +137,7 @@ function badgeEstado($estado) {
                                 <td data-label="Costo">S/ <?= number_format((float)$c['costo'], 2) ?></td>
                                 <td data-label="Estado"><?= badgeEstado($c['estado']) ?></td>
                                 <td data-label="Acción" class="actions-cell">
-                                    <a href="ticket.php?codigo=<?= e($c['codci']) ?>" class="button secondary small">Ver
-                                        ticket</a>
+                                    <a href="ticket.php?codigo=<?= e($c['codci']) ?><?= $estado !== '' ? '&amp;estado=' . e($estado) : '' ?>" class="button secondary small">Ver comprobante</a>
                                 </td>
                             </tr>
                             <?php endwhile; ?>

@@ -150,6 +150,7 @@ function badgeEstado($estado) {
                     el médico.</p>
             </div>
 
+            <div data-ajustes-lectura></div>
             <section class="dashboard-overview">
                 <article class="summary-card">
                     <span class="summary-label">Consultas registradas</span>
@@ -199,13 +200,12 @@ function badgeEstado($estado) {
                         <?php endforeach; ?>
                     </select>
                 </label>
-                <button type="submit" class="button primary">Buscar</button>
+                <button type="submit" class="button primary">Buscar consultas</button>
             </form>
 
             <section class="panel">
                 <div class="panel-head">
                     <h2 class="panel-title">Detalle de consultas</h2>
-                    <a href="reservar.php" class="button secondary">Reservar nueva cita</a>
                 </div>
 
                 <?php if (!$consultas): ?>
@@ -261,8 +261,7 @@ function badgeEstado($estado) {
                                     <?php endif; ?>
                                 </td>
                                 <td data-label="Acción" class="actions-cell">
-                                    <a href="ticket.php?codigo=<?= e($c['codci']) ?>" class="button secondary small">Ver
-                                        ticket</a>
+                                    <a href="ticket.php?codigo=<?= e($c['codci']) ?>&amp;desde=consultas" class="button secondary small">Ver comprobante</a>
                                 </td>
                             </tr>
                             <?php endforeach; ?>

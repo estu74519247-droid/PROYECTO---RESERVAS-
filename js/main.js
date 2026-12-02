@@ -769,90 +769,31 @@ function accAplicarPreferencias(preferencias) {
   body.classList.toggle("alto-contraste", preferencias.contraste);
 }
 
-/** Crea la barra flotante de accesibilidad en todas las páginas. */
+/** Aplica las preferencias; los controles solo aparecen donde se leen detalles clínicos. */
 function configurarAccesibilidad() {
-  if (!document.body || document.querySelector(".barra-accesibilidad")) return;
-
-  let preferencias = accLeerPreferencias();
+  const preferencias = accLeerPreferencias();
   accAplicarPreferencias(preferencias);
+  const destino = document.querySelector("[data-ajustes-lectura]");
+  if (!destino || destino.childElementCount) return;
 
-  const barra = document.createElement("div");
-  barra.className = "barra-accesibilidad";
-  barra.innerHTML =
-    '<div class="panel-accesibilidad" id="panelAccesibilidad" role="dialog" aria-label="Opciones de accesibilidad">' +
-    '<p class="panel-accesibilidad-title">Accesibilidad</p>' +
-    '<p class="panel-accesibilidad-help">Ajusta el tamaño de la letra y el contraste para leer con más comodidad.</p>' +
-    '<div class="acc-fila">' +
-    '<button type="button" class="acc-opcion" data-accion="menos" aria-label="Reducir el tamaño de la letra">A−</button>' +
-    '<span class="acc-estado" id="accEstado" aria-live="polite">Letra normal</span>' +
-    '<button type="button" class="acc-opcion" data-accion="mas" aria-label="Aumentar el tamaño de la letra">A+</button>' +
-    "</div>" +
-    '<button type="button" class="acc-opcion acc-ancho" data-accion="contraste" aria-pressed="false">Alto contraste</button>' +
-    '<button type="button" class="acc-opcion acc-ancho" data-accion="reiniciar">Restablecer</button>' +
-    "</div>" +
-    '<button type="button" class="boton-accesibilidad" id="btnAccesibilidad" aria-expanded="false" aria-controls="panelAccesibilidad">' +
-    '<span aria-hidden="true">♿</span> Accesibilidad' +
-    "</button>";
-  document.body.appendChild(barra);
-
-  const panel = barra.querySelector("#panelAccesibilidad");
-  const boton = barra.querySelector("#btnAccesibilidad");
-  const estado = barra.querySelector("#accEstado");
-  const botonContraste = barra.querySelector('[data-accion="contraste"]');
-
-  const refrescar = () => {
+  const ajustes = document.createElement("details");
+  ajustes.className = "ajustes-lectura";
+  ajustes.innerHTML =
+    '<summary>Ajustes de lectura</summary><div class="ajustes-lectura-campos">' +
+    '<label>Tamaño de letra <select>' +
+    ACC_ESCALAS.map((escala) => `<option value="${escala}">${ACC_ETIQUETAS[escala]}</option>`).join("") +
+    '</select></label><label><input type="checkbox"> Alto contraste</label></div>';
+  destino.appendChild(ajustes);
+  const escala = ajustes.querySelector("select");
+  const contraste = ajustes.querySelector("input");
+  escala.value = preferencias.escala;
+  contraste.checked = preferencias.contraste;
+  ajustes.addEventListener("change", () => {
+    preferencias.escala = escala.value;
+    preferencias.contraste = contraste.checked;
     accAplicarPreferencias(preferencias);
     accGuardarPreferencias(preferencias);
-    if (estado) estado.textContent = ACC_ETIQUETAS[preferencias.escala];
-    if (botonContraste) {
-      botonContraste.setAttribute(
-        "aria-pressed",
-        String(preferencias.contraste),
-      );
-      botonContraste.classList.toggle("activo", preferencias.contraste);
-    }
-  };
-
-  const cerrarPanel = () => {
-    panel.classList.remove("abierto");
-    boton.setAttribute("aria-expanded", "false");
-  };
-
-  boton.addEventListener("click", () => {
-    const abierto = panel.classList.toggle("abierto");
-    boton.setAttribute("aria-expanded", String(abierto));
   });
-
-  barra.addEventListener("click", (evento) => {
-    const opcion = evento.target.closest("[data-accion]");
-    if (!opcion) return;
-    const indice = ACC_ESCALAS.indexOf(preferencias.escala);
-
-    if (opcion.dataset.accion === "mas") {
-      preferencias.escala =
-        ACC_ESCALAS[Math.min(indice + 1, ACC_ESCALAS.length - 1)];
-    } else if (opcion.dataset.accion === "menos") {
-      preferencias.escala = ACC_ESCALAS[Math.max(indice - 1, 0)];
-    } else if (opcion.dataset.accion === "contraste") {
-      preferencias.contraste = !preferencias.contraste;
-    } else if (opcion.dataset.accion === "reiniciar") {
-      preferencias = { escala: "normal", contraste: false };
-    }
-    refrescar();
-  });
-
-  document.addEventListener("click", (evento) => {
-    if (!barra.contains(evento.target)) cerrarPanel();
-  });
-
-  document.addEventListener("keydown", (evento) => {
-    if (evento.key === "Escape" && panel.classList.contains("abierto")) {
-      cerrarPanel();
-      boton.focus();
-    }
-  });
-
-  refrescar();
 }
 
 /** Agrega un botón «Mostrar / Ocultar» a los campos de contraseña. */

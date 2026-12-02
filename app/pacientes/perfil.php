@@ -226,7 +226,7 @@ $inicial = mb_strtoupper(mb_substr($paciente['nomp'], 0, 1, 'UTF-8'), 'UTF-8');
                             <div><small>Contraseña de acceso</small><b>Tu DNI</b></div>
                         </li>
                     </ul>
-                    <button type="button" class="button secondary" id="btnEditarPerfil">Editar mis datos</button>
+                    <button type="button" class="button secondary" id="btnEditarPerfil" aria-controls="formEditarPerfil">Editar contacto y seguro</button>
                 </div>
 
                 <form method="POST" action="perfil.php" class="form-stack" id="formEditarPerfil"
@@ -260,7 +260,7 @@ $inicial = mb_strtoupper(mb_substr($paciente['nomp'], 0, 1, 'UTF-8'), 'UTF-8');
                     </label>
                     <div class="ticket-actions">
                         <button type="submit" class="button primary">Guardar cambios</button>
-                        <button type="button" class="button secondary" id="btnCancelarPerfil">Cancelar</button>
+                        <button type="button" class="button secondary" id="btnCancelarPerfil">Cancelar edición</button>
                     </div>
                 </form>
             </section>
@@ -282,11 +282,12 @@ $inicial = mb_strtoupper(mb_substr($paciente['nomp'], 0, 1, 'UTF-8'), 'UTF-8');
                         form.reset();
                         form.style.display = 'none';
                         vista.style.display = 'block';
+                        btn.focus();
                     });
                 }
                 // Si hay error de validación en URL, abrir edición automáticamente
                 var p = new URLSearchParams(location.search);
-                if (p.get('error')) {
+                if (['campos', 'tel', 'correo'].includes(p.get('error'))) {
                     vista.style.display = 'none';
                     form.style.display = 'grid';
                 }
