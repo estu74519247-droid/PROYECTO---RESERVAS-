@@ -24,12 +24,15 @@ function limpiarTexto($texto) {
     return mb_convert_case(mb_strtolower($texto, 'UTF-8'), MB_CASE_TITLE, 'UTF-8');
 }
 
-function responder($ok, $dni, $nombres = '', $apellidos = '', $mensaje = '', $extra = []) {
+function responder($ok, $dni, $nombres = '', $apellidos = '', $mensaje = '', $extra = [], $edad = '', $direccion = '', $correo = '') {
     $out = [
         'ok'        => $ok,
         'dni'       => $dni,
         'nombres'   => $nombres,
         'apellidos' => $apellidos,
+        'edad'      => $edad,
+        'direccion' => $direccion,
+        'correo'    => $correo,
         'mensaje'   => $mensaje
     ];
     if (!empty($extra)) $out['detalle'] = $extra;
@@ -99,7 +102,10 @@ if ($persona && ($persona['nombres'] !== '' || $persona['apellidos'] !== '')) {
         $persona['nombres'],
         $persona['apellidos'],
         'Datos encontrados en ' . $persona['fuente'] . '.',
-        $debug ? $intentos : []
+        $debug ? $intentos : [],
+        (string)($persona['edad'] ?? ''),
+        (string)($persona['direccion'] ?? ''),
+        (string)($persona['correo'] ?? '')
     );
 }
 

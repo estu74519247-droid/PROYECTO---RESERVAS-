@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso para pacientes — PrimeLab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="acceso_paciente">
+
+<header class="topbar">
+    <a href="index.html" class="brand">
+        <img src="img/PrimeLab%20Logo.png" alt="PrimeLab" class="brand-logo">
+        <span class="brand-copy">
+            <strong>PrimeLab</strong>
+            <small>Centros de salud públicos del Perú</small>
+        </span>
+    </a>
+    <div class="topbar-right">
+        <div class="section-tag">
+            <span>Sección actual</span>
+            <b>PACIENTE</b>
+        </div>
+    </div>
+</header>
+
+<main class="login-page">
+    <div class="login-card">
+        <h1>Acceso para pacientes</h1>
+        <p class="muted">Ingresa tu <strong>DNI</strong> y completaremos tus datos. El <strong>correo</strong> es obligatorio.</p>
+
+        <div id="alertBox" class="alert" aria-live="polite"></div>
+
+        <form method="POST" action="acceso_paciente.php" class="form-stack" id="formAccesoPaciente">
+            <label class="field">
+                <span>Número de DNI</span>
+                <div class="input-with-button">
+                    <input type="text" name="dni" id="dni" maxlength="8" inputmode="numeric"
+                           autocomplete="username" aria-describedby="dniEstado"
+                           data-numerico="true" data-max="8" data-exacto="8" data-label="DNI"
+                           placeholder="8 números, sin puntos" required>
+                    <button type="button" class="button secondary" id="btnBuscarDni" onclick="buscarDni(true)">Buscar DNI</button>
+                </div>
+                <small class="field-help" id="dniEstado" aria-live="polite">Escribe tu DNI para buscar tus datos automáticamente.</small>
+            </label>
+
+            <div class="form-grid-2">
+                <label class="field">
+                    <span>Nombres</span>
+                    <input type="text" name="nomp" id="nomp" maxlength="40" placeholder="Se completará con tu DNI" readonly required>
+                </label>
+                <label class="field">
+                    <span>Apellidos</span>
+                    <input type="text" name="apep" id="apep" maxlength="40" placeholder="Se completará con tu DNI" readonly required>
+                </label>
+            </div>
+
+            <div class="form-grid-2">
+                <label class="field">
+                    <span>Edad</span>
+                    <input type="text" name="edad" id="edad" maxlength="3" inputmode="numeric" placeholder="Automático" readonly>
+                </label>
+                <label class="field">
+                    <span>Dirección</span>
+                    <input type="text" name="direccion" id="direccion" maxlength="120" placeholder="Automático" readonly>
+                </label>
+            </div>
+
+            <label class="field">
+                <span>Correo electrónico <span class="hint">(obligatorio)</span></span>
+                <input type="email" name="correo" id="correo" maxlength="80" placeholder="correo@ejemplo.com" required>
+                <small class="field-help">Ingresa tu correo para continuar.</small>
+            </label>
+
+            <button type="submit" class="button primary full">Ingresar</button>
+        </form>
+
+        <p class="login-foot">
+            <a href="index.html">← Volver al inicio de sesión</a>
+        </p>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <p>PrimeLab — Sistema de reserva de citas en centros de salud públicos</p>
+    <p>Proyecto académico. Los datos mostrados son de ejemplo.</p>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
