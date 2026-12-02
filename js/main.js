@@ -897,6 +897,7 @@ function configurarSaltarContenido() {
   document.body.insertBefore(enlace, document.body.firstChild);
 }
 
+<<<<<<< HEAD
 document.addEventListener("DOMContentLoaded", () => {
   configurarEntorno();
   mostrarMensajeUrl();
@@ -908,6 +909,18 @@ document.addEventListener("DOMContentLoaded", () => {
   configurarVerContrasena();
   configurarSaltarContenido();
   configurarMenuMovil();
+=======
+document.addEventListener('DOMContentLoaded', () => {
+    configurarEntorno();
+    mostrarMensajeUrl();
+    configurarCamposNumericos();
+    configurarCamposTexto();
+    configurarAutoConsultaDni();
+    mejorarSelects();
+    
+    configurarVerContrasena();
+    configurarSaltarContenido();
+>>>>>>> 9612e58 (Elimina el botón de accesibilidad)
 });
 
 /** Botón ☰ que abre y cierra el menú lateral en pantallas pequeñas. */
