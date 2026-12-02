@@ -5894,3 +5894,73 @@ iframe {
 .nav-btn:not(:has(.ico)) {
   padding-left: 14px; /* quita el espacio reservado para el icono */
 }
+/* ===== Rediseño del pie de página (solo CSS, no cambia el HTML) ===== */
+footer.site-footer {
+  position: relative;
+  margin-top: 0;
+  padding: 36px 24px 30px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.8);
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(47, 143, 131, 0.38),
+      transparent 60%
+    ),
+    linear-gradient(135deg, var(--teal-900), var(--teal-800));
+}
+footer.site-footer::before {
+  height: 3px;
+  opacity: 1;
+  background: linear-gradient(
+    90deg,
+    var(--blue-500),
+    var(--accent) 50%,
+    var(--blue-500)
+  );
+}
+/* Marca: logo en pastilla blanca + nombre */
+footer.site-footer p:first-child {
+  margin: 0 0 14px;
+  font-family: "Sora", system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #fff;
+}
+footer.site-footer p:first-child::before {
+  width: 38px;
+  height: 38px;
+  box-sizing: content-box;
+  padding: 7px;
+  margin: 0 auto 14px;
+  background-color: #fff;
+  background-origin: content-box;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+  filter: none;
+}
+/* Nota inferior: sin pastilla, con línea separadora */
+footer.site-footer p:not(:first-child) {
+  display: block;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 14px 0 0;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+  background: none;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 0;
+  box-shadow: none;
+}
+footer.site-footer p:only-child {
+  margin-bottom: 0;
+}
+body.alto-contraste footer.site-footer {
+  background: #000;
+  color: #fff;
+}
+body.alto-contraste footer.site-footer p {
+  color: #fff;
+}
