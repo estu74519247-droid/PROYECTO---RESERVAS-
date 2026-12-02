@@ -100,6 +100,7 @@ function badgeEstado($estado) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Consultas — PrimeLab</title>
+    <link rel="icon" type="image/png" href="img/PrimeLab%20Logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -239,17 +240,19 @@ function badgeEstado($estado) {
                                 <td data-label="Estado"><?= badgeEstado($c['estado']) ?></td>
                                 <td data-label="Diagnóstico e indicaciones">
                                     <?php if (!empty($c['diagnostico']) || !empty($c['indicaciones'])): ?>
-                                    <details class="consulta-detalle">
+                                    <details class="consulta-detalle lectura-clinica">
                                         <summary>Ver detalle clínico</summary>
-                                        <?php if (!empty($c['diagnostico'])): ?>
-                                        <p><strong>Diagnóstico:</strong><br><?= nl2br(e($c['diagnostico'])) ?></p>
-                                        <?php endif; ?>
-                                        <?php if (!empty($c['indicaciones'])): ?>
-                                        <p><strong>Indicaciones:</strong><br><?= nl2br(e($c['indicaciones'])) ?></p>
-                                        <?php endif; ?>
-                                        <?php if (!empty($c['observaciones'])): ?>
-                                        <p><strong>Observaciones:</strong><br><?= nl2br(e($c['observaciones'])) ?></p>
-                                        <?php endif; ?>
+                                        <div class="contenido-clinico">
+                                            <?php if (!empty($c['diagnostico'])): ?>
+                                            <p><strong>Diagnóstico:</strong><?= nl2br(e($c['diagnostico'])) ?></p>
+                                            <?php endif; ?>
+                                            <?php if (!empty($c['indicaciones'])): ?>
+                                            <p><strong>Indicaciones:</strong><?= nl2br(e($c['indicaciones'])) ?></p>
+                                            <?php endif; ?>
+                                            <?php if (!empty($c['observaciones'])): ?>
+                                            <p><strong>Observaciones:</strong><?= nl2br(e($c['observaciones'])) ?></p>
+                                            <?php endif; ?>
+                                        </div>
                                     </details>
                                     <?php elseif ($c['estado'] === 'pendiente'): ?>
                                     <small class="muted">Se completará cuando el médico atienda la cita.</small>

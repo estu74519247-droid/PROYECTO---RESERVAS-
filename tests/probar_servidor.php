@@ -30,7 +30,8 @@ $total = 0;
 $casos = [
     ['/', 200], ['/index.php', 200], ['/index.html?error=pass', 200],
     ['/registro.html', 200], ['/admin_login.html', 200], ['/medico_login.html', 200],
-    ['/css/style.css', 200], ['/js/main.js', 200], ['/img/PrimeLab%20Logo.png', 200],
+    ['/css/style.css', 200], ['/css/ticket-impresion.css', 200],
+    ['/js/main.js', 200], ['/img/PrimeLab%20Logo.png', 200],
     ['/consulta_dni.php?dni=invalido', 200],
     ['/panel.php', 302], ['/reservar.php', 302], ['/admin_citas.php', 302], ['/panel_medico.php', 302],
     ['/no_existe.php', 404], ['/css/no_existe.css', 404], ['/router.php', 404],

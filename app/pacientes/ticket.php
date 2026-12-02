@@ -42,10 +42,12 @@ $inicial = mb_strtoupper(mb_substr($cita['nomp'], 0, 1, 'UTF-8'), 'UTF-8');
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ticket <?= e($cita['codci']) ?> — PrimeLab</title>
+    <link rel="icon" type="image/png" href="img/PrimeLab%20Logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=2">
+    <link rel="stylesheet" href="css/ticket-impresion.css?v=5" media="print">
 </head>
 <body data-page="ticket">
 <header class="topbar">
@@ -86,30 +88,37 @@ $inicial = mb_strtoupper(mb_substr($cita['nomp'], 0, 1, 'UTF-8'), 'UTF-8');
         </div>
 
         <section class="ticket-card">
-            <div class="ticket-code">
-                <span>Código de cita</span>
-                <strong><?= e($cita['codci']) ?></strong>
+            <div class="ticket-encabezado">
+                <div class="ticket-marca solo-impresion">
+                    <img src="img/PrimeLab%20Logo.png" alt="" width="48" height="48">
+                    <div><p>PrimeLab</p><h2>Comprobante de cita</h2></div>
+                </div>
+                <div class="ticket-code">
+                    <span>Código de cita</span>
+                    <strong><?= e($cita['codci']) ?></strong>
+                </div>
             </div>
             <hr class="rule">
             <div class="summary-list">
+                <h3 class="ticket-seccion solo-impresion">Datos de la cita</h3>
+                <div class="ticket-dato-principal"><span>Fecha</span><strong><?= e(fechaTexto($cita['fechaci'])) ?></strong></div>
+                <div class="ticket-dato-principal"><span>Hora</span><strong><?= e(horaTexto($cita['horaci'])) ?></strong></div>
+                <div><span>Especialidad</span><strong><?= e($cita['nomesp']) ?></strong></div>
+                <div><span>Estado</span><strong><?= e(ucfirst($cita['estado'])) ?></strong></div>
+                <div><span>Médico</span><strong class="medico-inline"><?= fotoMedico($cita['codm'], $cita['nomm'], 40) ?><span><?= e($cita['nomm']) ?> · CMP <?= e($cita['cmpm']) ?></span></strong></div>
+                <div><span>Motivo</span><strong><?= e($cita['motivo']) ?></strong></div>
+                <h3 class="ticket-seccion solo-impresion">Paciente y cobertura</h3>
                 <div><span>Paciente</span><strong><?= e($nombreCompleto) ?> (DNI <?= e($cita['dni']) ?>)</strong></div>
                 <div><span>Seguro</span><strong><?= e(textoSeguro($cita['seguro'] ?? 'SIS')) ?></strong></div>
                 <div><span>Costo de la cita</span><strong><?= e(costoTexto($cita['seguro'] ?? 'SIS', $cita['costo'])) ?></strong></div>
-                <div><span>Especialidad</span><strong><?= e($cita['nomesp']) ?></strong></div>
-                <div><span>Médico</span><strong class="medico-inline"><?= fotoMedico($cita['codm'], $cita['nomm'], 40) ?><span><?= e($cita['nomm']) ?> · CMP <?= e($cita['cmpm']) ?></span></strong></div>
-                <div><span>Centro</span><strong><?= e($cita['nomce']) ?> (<?= e($cita['tipoce'] ?? 'Público') ?>)</strong></div>
-                <div><span>Dirección</span><strong><?= e($cita['dirc']) ?>, <?= e($cita['distrito']) ?>, <?= e($cita['provincia'] ?? '') ?></strong></div>
+                <div><span>Registrada</span><strong><?= e($cita['fechareg']) ?></strong></div>
+                <h3 class="ticket-seccion solo-impresion">Centro de atención</h3>
+                <div class="ticket-dato-ancho"><span>Centro</span><strong><?= e($cita['nomce']) ?> (<?= e($cita['tipoce'] ?? 'Público') ?>)</strong></div>
+                <div class="ticket-dato-ancho"><span>Dirección</span><strong><?= e($cita['dirc']) ?>, <?= e($cita['distrito']) ?>, <?= e($cita['provincia'] ?? '') ?></strong></div>
                 <div><span>Horario centro</span><strong><?= e($cita['horario_atencion'] ?? '-') ?></strong></div>
                 <div><span>Teléfono centro</span><strong><?= e($cita['telce']) ?></strong></div>
-                <div><span>Fecha</span><strong><?= e(fechaTexto($cita['fechaci'])) ?></strong></div>
-                <div><span>Hora</span><strong><?= e(horaTexto($cita['horaci'])) ?></strong></div>
-                <div><span>Estado</span><strong><?= e(ucfirst($cita['estado'])) ?></strong></div>
-                <div><span>Motivo</span><strong><?= e($cita['motivo']) ?></strong></div>
-                <?php if (!empty($cita['diagnostico'])): ?>
-                <div><span>Diagnóstico / Lo observado</span><strong><?= nl2br(e($cita['diagnostico'])) ?></strong></div>
-                <?php endif; ?>
-                <?php if (!empty($cita['indicaciones'])): ?>
-                <div><span>Indicaciones / Medicamentos</span><strong><?= nl2br(e($cita['indicaciones'])) ?></strong></div>
+                <?php if (!empty($cita['motivo_reprogramacion']) || !empty($cita['reprogramada_de'])): ?>
+                <h3 class="ticket-seccion solo-impresion">Reprogramación</h3>
                 <?php endif; ?>
                 <?php if (!empty($cita['motivo_reprogramacion'])): ?>
                 <div><span>Motivo de reprogramación</span><strong><?= e($cita['motivo_reprogramacion']) ?></strong></div>
@@ -117,11 +126,22 @@ $inicial = mb_strtoupper(mb_substr($cita['nomp'], 0, 1, 'UTF-8'), 'UTF-8');
                 <?php if (!empty($cita['reprogramada_de'])): ?>
                 <div><span>Reprogramada desde cita</span><strong><?= e($cita['reprogramada_de']) ?></strong></div>
                 <?php endif; ?>
-                <?php if (!empty($cita['observaciones'])): ?>
-                <div><span>Observaciones</span><strong><?= e($cita['observaciones']) ?></strong></div>
-                <?php endif; ?>
-                <div><span>Registrada</span><strong><?= e($cita['fechareg']) ?></strong></div>
             </div>
+            <?php if (!empty($cita['diagnostico']) || !empty($cita['indicaciones']) || !empty($cita['observaciones'])): ?>
+            <section class="lectura-clinica contenido-clinico" aria-labelledby="detalleClinicoTitulo">
+                <h2 id="detalleClinicoTitulo">Detalle clínico</h2>
+                <?php if (!empty($cita['diagnostico'])): ?>
+                <p><strong>Diagnóstico:</strong><?= nl2br(e($cita['diagnostico'])) ?></p>
+                <?php endif; ?>
+                <?php if (!empty($cita['indicaciones'])): ?>
+                <p><strong>Indicaciones:</strong><?= nl2br(e($cita['indicaciones'])) ?></p>
+                <?php endif; ?>
+                <?php if (!empty($cita['observaciones'])): ?>
+                <p><strong>Observaciones:</strong><?= nl2br(e($cita['observaciones'])) ?></p>
+                <?php endif; ?>
+            </section>
+            <?php endif; ?>
+            <p class="ticket-nota solo-impresion">Presenta este comprobante el día de tu atención.</p>
             <div class="ticket-actions">
                 <button type="button" class="button primary" onclick="window.print()">Imprimir ticket</button>
                 <a href="mis_citas.php" class="button secondary">Volver a mis citas</a>

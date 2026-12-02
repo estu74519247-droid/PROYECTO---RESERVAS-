@@ -1328,6 +1328,10 @@ textarea {
 
 /* Ticket */
 
+.solo-impresion {
+  display: none;
+}
+
 .ticket-card {
   background: #fff;
   border: 1px solid rgba(57, 88, 134, 0.12);
@@ -1645,13 +1649,19 @@ textarea {
   }
 }
 
-/* Detalle clínico de la sección Consultas */
+/* Lectura clínica: consultas del paciente y comprobante. */
+
+.lectura-clinica {
+  font-family: Verdana, Arial, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
 
 .consulta-detalle summary {
   cursor: pointer;
   color: var(--blue-800);
   font-weight: 700;
-  font-size: 15px;
   list-style: none;
 }
 
@@ -1668,11 +1678,39 @@ textarea {
   content: "− ";
 }
 
-.consulta-detalle p {
-  margin: 8px 0 0;
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--ink);
+.contenido-clinico {
+  margin-block-start: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: #182a42;
+}
+
+.contenido-clinico h2,
+.contenido-clinico p {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+
+.contenido-clinico h2,
+.contenido-clinico p > strong {
+  display: block;
+  font-weight: 700;
+}
+
+.contenido-clinico p {
+  max-inline-size: 65ch;
+}
+
+.contenido-clinico p + p,
+.contenido-clinico h2 + p {
+  margin-block-start: 0.75em;
+}
+
+body:is(.texto-grande, .texto-muy-grande) .contenido-clinico :is(h2, p) {
+  font-size: inherit;
 }
 
 /* ============================================================
@@ -2019,12 +2057,8 @@ body.texto-grande .link-inline {
   font-size: 16px;
 }
 
-body.texto-grande .consulta-detalle summary {
-  font-size: 17px;
-}
-
-body.texto-grande .consulta-detalle p {
-  font-size: 16px;
+body.texto-grande .lectura-clinica {
+  font-size: 1.375rem;
 }
 
 body.texto-grande .ayuda-pasos ol {
@@ -2170,12 +2204,8 @@ body.texto-muy-grande .link-inline {
   font-size: 18px;
 }
 
-body.texto-muy-grande .consulta-detalle summary {
-  font-size: 19px;
-}
-
-body.texto-muy-grande .consulta-detalle p {
-  font-size: 18px;
+body.texto-muy-grande .lectura-clinica {
+  font-size: 1.625rem;
 }
 
 body.texto-muy-grande .ayuda-pasos ol {
@@ -2205,6 +2235,16 @@ body.texto-muy-grande .campo-clave input {
 body.alto-contraste {
   background: #ffffff;
   color: #000000;
+}
+
+body.alto-contraste .contenido-clinico {
+  border-color: #000;
+  color: #000;
+}
+
+body.alto-contraste .consulta-detalle summary,
+body.alto-contraste .contenido-clinico p {
+  color: #000;
 }
 
 body.alto-contraste p,

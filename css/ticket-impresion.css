@@ -1,0 +1,222 @@
+@page {
+  margin: 10mm;
+}
+
+body[data-page="ticket"],
+body[data-page="ticket"] .app-layout,
+body[data-page="ticket"] .content {
+  display: block;
+  min-height: 0;
+  height: auto;
+  margin: 0;
+  padding: 0;
+}
+
+body[data-page="ticket"] {
+  --ticket-azul: #25466b;
+  --ticket-linea: #c5d3e1;
+  font: 11pt/1.35 Verdana, Arial, sans-serif;
+  color: #172635;
+  background: #fff;
+}
+
+body[data-page="ticket"] .page-heading,
+body[data-page="ticket"] .ticket-card .rule,
+body[data-page="ticket"] .ticket-card .medico-inline :is(img, .medico-foto-fallback) {
+  display: none;
+}
+
+body[data-page="ticket"] .ticket-card {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 4mm;
+  border: 1px solid var(--ticket-linea);
+  border-top: 3px solid var(--ticket-azul);
+  border-radius: 3mm;
+  box-shadow: none;
+  overflow-wrap: anywhere;
+}
+
+body[data-page="ticket"] .ticket-encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4mm;
+  padding-bottom: 2.5mm;
+  border-bottom: 1px solid var(--ticket-linea);
+  break-inside: avoid;
+}
+
+body[data-page="ticket"] .ticket-marca {
+  display: flex;
+  align-items: center;
+  gap: 2.5mm;
+  color: var(--ticket-azul);
+}
+
+body[data-page="ticket"] .ticket-marca img {
+  flex: none;
+  object-fit: contain;
+}
+
+body[data-page="ticket"] .ticket-marca :is(p, h2) {
+  margin: 0;
+  color: inherit;
+  font: 700 10pt/1.3 Verdana, Arial, sans-serif;
+}
+
+body[data-page="ticket"] .ticket-marca h2 {
+  font-size: 17pt;
+}
+
+body[data-page="ticket"] .ticket-code {
+  margin: 0;
+  padding: 1.5mm 3mm;
+  border: 1px solid var(--ticket-linea);
+  border-radius: 2mm;
+  flex: none;
+}
+
+body[data-page="ticket"] .ticket-code span {
+  font-size: 10pt;
+  letter-spacing: normal;
+}
+
+body[data-page="ticket"] .ticket-code strong {
+  font: 700 18pt/1.25 Verdana, Arial, sans-serif;
+}
+
+body[data-page="ticket"] .summary-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 5mm;
+  margin: 0;
+}
+
+body[data-page="ticket"] .ticket-seccion {
+  display: block;
+  grid-column: 1 / -1;
+  margin: 2.5mm 0 0;
+  padding: 0 0 0 2mm;
+  border-left: 2px solid var(--ticket-azul);
+  color: var(--ticket-azul);
+  font: 700 11pt/1.3 Verdana, Arial, sans-serif;
+  break-after: avoid;
+}
+
+body[data-page="ticket"] .summary-list > div {
+  display: block;
+  padding: 1.25mm 0;
+  break-inside: avoid;
+}
+
+body[data-page="ticket"] .summary-list > .ticket-dato-ancho {
+  grid-column: 1 / -1;
+}
+
+body[data-page="ticket"] .summary-list > div > span::after {
+  content: ": ";
+}
+
+body[data-page="ticket"] .summary-list .medico-inline {
+  display: inline;
+}
+
+body[data-page="ticket"] .ticket-card .ticket-code :is(span, strong),
+body[data-page="ticket"] .summary-list > div > span {
+  color: var(--ticket-azul);
+}
+
+body[data-page="ticket"] .summary-list > div > strong,
+body[data-page="ticket"] .summary-list .medico-inline span {
+  color: #172635;
+  font-weight: 400;
+}
+
+body[data-page="ticket"] .summary-list > .ticket-dato-principal > strong {
+  font-size: 12pt;
+  font-weight: 700;
+}
+
+body[data-page="ticket"] .ticket-card .ticket-nota {
+  display: block;
+  margin: 3mm 0 0;
+  color: var(--ticket-azul);
+  text-align: center;
+  font-size: 9pt;
+}
+
+body[data-page="ticket"] .ticket-card .contenido-clinico {
+  margin-block-start: 3mm;
+  padding: 2.5mm;
+  font-size: 12pt;
+  line-height: 1.4;
+  color: #000;
+  border-color: var(--ticket-linea);
+  border-radius: 2mm;
+}
+
+body[data-page="ticket"].texto-grande .ticket-card .contenido-clinico {
+  font-size: 13pt;
+}
+
+body[data-page="ticket"].texto-muy-grande .ticket-card .contenido-clinico {
+  font-size: 14pt;
+}
+
+body[data-page="ticket"] .contenido-clinico :is(h2, p) {
+  font-size: inherit;
+  color: inherit;
+  max-inline-size: none;
+}
+
+body[data-page="ticket"] .contenido-clinico h2 {
+  break-after: avoid;
+}
+
+/* Los comprobantes breves ocupan cerca de tres cuartos de una hoja. */
+body[data-page="ticket"] .ticket-card:not(:has(.contenido-clinico)) {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 215mm;
+  padding: 6mm;
+  font-size: 15pt;
+}
+
+body[data-page="ticket"] .ticket-card:not(:has(.contenido-clinico)) .ticket-encabezado {
+  padding-bottom: 4mm;
+}
+
+body[data-page="ticket"] .ticket-card:not(:has(.contenido-clinico)) .ticket-marca h2,
+body[data-page="ticket"] .ticket-card:not(:has(.contenido-clinico)) .ticket-code strong {
+  font-size: 23pt;
+}
+
+body[data-page="ticket"] .ticket-card:not(:has(.contenido-clinico)) .ticket-marca img {
+  width: 16mm;
+  height: 16mm;
+}
+
+body[data-page="ticket"] .ticket-card:not(:has(.contenido-clinico)) .summary-list {
+  flex: 1;
+}
+
+body[data-page="ticket"] .ticket-card:not(:has(.contenido-clinico)) .summary-list > div {
+  align-content: center;
+  padding-block: 2mm;
+}
+
+body[data-page="ticket"] .ticket-card:not(:has(.contenido-clinico)) .ticket-seccion {
+  align-self: end;
+  margin-top: 3mm;
+  font-size: 15pt;
+}
+
+body[data-page="ticket"] .ticket-card:not(:has(.contenido-clinico)) .ticket-dato-principal > strong {
+  font-size: 17pt;
+}
+
+body[data-page="ticket"] .ticket-card:not(:has(.contenido-clinico)) .ticket-nota {
+  margin-top: 4mm;
+  font-size: 11pt;
+}
