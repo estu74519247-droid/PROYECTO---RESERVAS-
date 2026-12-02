@@ -1,10 +1,11 @@
 <?php
 // Punto de entrada público. Solo se cargan las rutas de esta lista.
 $rutas = [
-    'index.html'        => 'vistas/pacientes/index.html',
-    'registro.html'     => 'vistas/pacientes/registro.html',
-    'admin_login.html'  => 'vistas/admin/admin_login.html',
-    'medico_login.html' => 'vistas/medicos/medico_login.html',
+    'index.html'          => 'vistas/pacientes/index.html',
+    'registro.html'       => 'vistas/pacientes/registro.html',
+    'acceso_paciente.html'=> 'vistas/pacientes/acceso_paciente.html',
+    'admin_login.html'    => 'vistas/admin/admin_login.html',
+    'medico_login.html'   => 'vistas/medicos/medico_login.html',
 
     'login.php'          => 'acceso/login.php',
     'login_paciente.php' => 'acceso/login_paciente.php',

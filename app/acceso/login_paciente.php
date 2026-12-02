@@ -1,7 +1,7 @@
 <?php
-// login_paciente.php — Ingreso del paciente con DNI y contraseña.
-// La contraseña inicial de cada cuenta es su propio DNI.
-// También se acepta la contraseña registrada en la API interna (usuarios.json).
+// login_paciente.php — Ingreso del paciente.
+// Modo normal: DNI + contraseña (la contraseña inicial es el DNI).
+// Modo rápido: DNI + nombre del paciente, para un acceso sencillo desde la parte inferior.
 session_start();
 require_once __DIR__ . '/../core/file_conexion.php';
 
@@ -9,14 +9,21 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     redirigir("index.html");
 }
 
-$dni = trim($_POST['dni'] ?? '');
+$dni        = trim($_POST['dni'] ?? '');
 $contrasena = trim($_POST['contrasena'] ?? '');
+$nombre     = trim($_POST['nombre'] ?? '');
+$modoRapido = ($nombre !== '' && $contrasena === '');
+$destino    = $modoRapido ? 'acceso_paciente.html' : 'index.html';
 
 if (!preg_match('/^\d{8}$/', $dni)) {
-    redirigir("index.html?error=dni&dni=" . urlencode($dni));
+    $extra = $modoRapido ? "&nombre=" . urlencode($nombre) : '';
+    redirigir($destino . "?error=dni&dni=" . urlencode($dni) . $extra);
 }
-if ($contrasena === '') {
+if (!$modoRapido && $contrasena === '') {
     redirigir("index.html?error=pass&dni=" . urlencode($dni));
+}
+if ($modoRapido && mb_strlen($nombre) < 2) {
+    redirigir("acceso_paciente.html?error=nombre&dni=" . urlencode($dni) . "&nombre=" . urlencode($nombre));
 }
 
 $mysqli = Conectarse();
@@ -35,20 +42,39 @@ if (!$paciente && $usuarioDirectorio) {
 
 if (!$paciente) {
     $mysqli->close();
-    redirigir("index.html?error=noexiste&dni=" . urlencode($dni));
+    redirigir($destino . "?error=noexiste&dni=" . urlencode($dni) . ($modoRapido ? "&nombre=" . urlencode($nombre) : ""));
 }
 
-$guardada = (string)($paciente['contrasena'] ?? '');
+if ($modoRapido) {
+    $nombreCompleto = mb_strtolower(trim(($paciente['nomp'] ?? '') . ' ' . ($paciente['apep'] ?? '')));
+    $nombreBuscado  = mb_strtolower(preg_replace('/\s+/', ' ', $nombre));
+    $partes         = array_filter(explode(' ', $nombreBuscado));
+    $coincideNombre = $nombreBuscado !== '' && str_contains($nombreCompleto, $nombreBuscado);
+    if (!$coincideNombre) {
+        // Permitir coincidencia si todas las palabras ingresadas aparecen en el nombre registrado.
+        $coincideNombre = !empty($partes);
+        foreach ($partes as $parte) {
+            if (!str_contains($nombreCompleto, $parte)) {
+                $coincideNombre = false;
+                break;
+            }
+        }
+    }
+    if (!$coincideNombre) {
+        $mysqli->close();
+        redirigir("index.html?error=nombre&dni=" . urlencode($dni) . "&nombre=" . urlencode($nombre));
+    }
+} else {
+    $guardada = (string)($paciente['contrasena'] ?? '');
+    $claveApi = (string)($usuarioDirectorio['contrasena'] ?? '');
+    $claveOk = hash_equals($guardada, $contrasena)
+            || hash_equals((string)$paciente['dni'], $contrasena)
+            || ($claveApi !== '' && hash_equals($claveApi, $contrasena));
 
-
-$claveApi = (string)($usuarioDirectorio['contrasena'] ?? '');
-$claveOk = hash_equals($guardada, $contrasena)
-        || hash_equals((string)$paciente['dni'], $contrasena)
-        || ($claveApi !== '' && hash_equals($claveApi, $contrasena));
-
-if (!$claveOk) {
-    $mysqli->close();
-    redirigir("index.html?error=pass&dni=" . urlencode($dni));
+    if (!$claveOk) {
+        $mysqli->close();
+        redirigir("index.html?error=pass&dni=" . urlencode($dni));
+    }
 }
 
 session_regenerate_id(true);

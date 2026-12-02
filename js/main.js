@@ -27,7 +27,13 @@ const MENSAJES = {
     login: {
         dni: 'El DNI debe tener exactamente 8 dígitos numéricos.',
         pass: 'La contraseña no es correcta. Recuerda que la contraseña inicial de tu cuenta es tu DNI.',
-        noexiste: 'No encontramos una cuenta con ese DNI. Regístrate para crear tu perfil.'
+        noexiste: 'No encontramos una cuenta con ese DNI. Regístrate para crear tu perfil.',
+        nombre: 'El nombre no coincide con el DNI ingresado. Verifica tus datos e intenta nuevamente.'
+    },
+    acceso_paciente: {
+        dni: 'El DNI debe tener exactamente 8 dígitos numéricos.',
+        noexiste: 'No encontramos una cuenta con ese DNI. Regístrate para crear tu perfil.',
+        nombre: 'El nombre no coincide con el DNI ingresado. Verifica tus datos e intenta nuevamente.'
     },
     medico_login: {
         cmp: 'Ingresa un número de CMP válido.',
@@ -175,15 +181,17 @@ function mostrarMensajeUrl() {
     box.className = 'alert show ' + (tipo === 'success' ? 'success' : 'error');
 
     // Restaura los valores enviados por el formulario (si existen).
-    ['dni', 'telp', 'correo', 'nomp', 'apep', 'usuario', 'seguro', 'cmpm'].forEach((nombre) => {
+    ['dni', 'telp', 'correo', 'nomp', 'apep', 'usuario', 'seguro', 'cmpm', 'nombre'].forEach((nombre) => {
         const valor = params.get(nombre);
-        const campo = document.querySelector('[name="' + nombre + '"]');
-        if (valor !== null && campo && !campo.value) {
-            campo.value = valor;
-            if (campo.tagName === 'SELECT') {
-                campo.dispatchEvent(new Event('change', { bubbles: true }));
+        if (valor === null) return;
+        document.querySelectorAll('[name="' + nombre + '"]').forEach((campo) => {
+            if (!campo.value) {
+                campo.value = valor;
+                if (campo.tagName === 'SELECT') {
+                    campo.dispatchEvent(new Event('change', { bubbles: true }));
+                }
             }
-        }
+        });
     });
 }
 

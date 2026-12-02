@@ -4035,3 +4035,35 @@ a.summary-card:hover .summary-icon {
     transition: none;
   }
 }
+
+/* ---- Acceso rápido para pacientes ---- */
+.acceso-paciente-rapido {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--blue-100);
+}
+.acceso-paciente-rapido h2 {
+  font-size: 20px;
+  margin-bottom: 6px;
+  color: var(--teal-800);
+}
+.acceso-paciente-rapido .muted {
+  margin-bottom: 14px;
+  font-size: 15.5px;
+}
+.acceso-paciente-rapido .form-stack {
+  gap: 12px;
+}
+.acceso-paciente-rapido .button.secondary.full {
+  min-height: 50px;
+}
+@media (max-width: 560px) {
+  .acceso-paciente-rapido {
+    margin-top: 18px;
+    padding-top: 18px;
+  }
+}
+
+.login-foot.login-foot-solo{display:block;width:100%;}
+.login-foot.login-foot-solo a{display:block;}
+.acceso-paciente-rapido[hidden]{display:none !important;}
