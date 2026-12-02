@@ -4014,7 +4014,6 @@ a.summary-card:hover .summary-icon {
   }
 }
 
-<<<<<<< HEAD
 /* =========================================================
    MEJORAS RESPONSIVE — pegar al final de style.css
    ========================================================= */
@@ -6049,6 +6048,3 @@ iframe {
     justify-content: center;
   }
 }
-=======
-.barra-accesibilidad { display: none !important; }
->>>>>>> 9612e58 (Elimina el botón de accesibilidad)

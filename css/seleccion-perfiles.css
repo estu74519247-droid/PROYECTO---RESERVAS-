@@ -1,0 +1,1204 @@
+
+/* ==================================================
+   PRIMELAB - PORTAL DE SELECCIÓN DE PERFILES
+   ================================================== */
+
+
+/* 1. DISTRIBUCIÓN GENERAL */
+
+.portal-page {
+    min-height: calc(100dvh - 80px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+    background:
+        radial-gradient(
+            ellipse at top right,
+            rgba(127, 193, 184, .18),
+            transparent 45%
+        ),
+        var(--cream);
+}
+
+.portal-layout {
+    width: 100%;
+    max-width: 1120px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    box-shadow: 0 24px 65px rgba(14, 58, 55, .12);
+    overflow: hidden;
+}
+
+
+/* 2. BANNER INSTITUCIONAL IZQUIERDO */
+
+.portal-banner {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    min-width: 0;
+    color: #ffffff;
+    background: linear-gradient(
+        145deg,
+        #0e3a37 0%,
+        #14504b 48%,
+        #24736a 100%
+    );
+}
+
+/* Elementos decorativos del fondo */
+
+.portal-banner::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 420px;
+    height: 420px;
+    top: -230px;
+    right: -180px;
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 35px rgba(255, 255, 255, .035),
+        0 0 0 70px rgba(255, 255, 255, .025);
+    pointer-events: none;
+}
+
+.portal-banner::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 300px;
+    height: 300px;
+    bottom: 30px;
+    left: -180px;
+    border-radius: 50%;
+    background: rgba(127, 193, 184, .08);
+    pointer-events: none;
+}
+
+.banner-content {
+    padding: 40px 40px 0;
+}
+
+.banner-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.banner-eyebrow svg {
+    width: 42px;
+    height: 42px;
+    padding: 9px;
+    flex-shrink: 0;
+    color: var(--accent);
+    background: rgba(255, 255, 255, .10);
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 12px;
+}
+
+.banner-eyebrow span {
+    color: #bfe3de;
+    font-size: .73em;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+.portal-banner h1 {
+    margin: 0;
+    color: #ffffff;
+    font-family: "Sora", sans-serif;
+    font-size: clamp(30px, 3.2vw, 46px);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -1.5px;
+}
+
+.portal-banner h1 span {
+    display: block;
+    color: var(--accent);
+}
+
+.banner-accent {
+    width: 48px;
+    height: 4px;
+    margin: 24px 0 20px;
+    background: var(--accent);
+    border-radius: 10px;
+}
+
+.banner-description {
+    max-width: 390px;
+    margin: 0;
+    color: #d7e9e5;
+    font-size: 1.05em;
+    line-height: 1.7;
+}
+
+
+/* 3. ILUSTRACIÓN MÉDICA */
+
+.banner-illustration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 24px;
+}
+
+.banner-illustration svg {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    filter: drop-shadow(
+        0 12px 18px rgba(0, 0, 0, .10)
+    );
+    animation: portal-flotar 6s ease-in-out infinite;
+}
+
+@keyframes portal-flotar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+
+/* 4. BENEFICIOS DEL BANNER */
+
+.banner-benefits {
+    padding: 20px 40px 26px;
+    background: rgba(0, 0, 0, .10);
+    border-top: 1px solid rgba(255, 255, 255, .12);
+}
+
+.banner-benefit {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px 0;
+    color: #ffffff;
+    font-size: .94em;
+    font-weight: 600;
+}
+
+.banner-benefit + .banner-benefit {
+    border-top: 1px solid rgba(255, 255, 255, .12);
+}
+
+.banner-benefit svg {
+    width: 23px;
+    height: 23px;
+    flex-shrink: 0;
+    color: var(--accent);
+}
+
+
+/* 5. PANEL DERECHO */
+
+.portal-access {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 48px 44px;
+    background: var(--white);
+}
+
+.access-heading {
+    margin-bottom: 30px;
+}
+
+.access-eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--blue-600);
+    font-size: .73em;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+}
+
+.access-heading h2 {
+    margin: 0 0 12px;
+    color: var(--teal-900);
+    font-family: "Sora", sans-serif;
+    font-size: clamp(27px, 3vw, 36px);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -1px;
+}
+
+.access-heading p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+
+/* 6. ACCESOS HORIZONTALES */
+
+.profile-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.profile-option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    min-width: 0;
+    padding: 20px 18px;
+    color: var(--ink);
+    text-decoration: none;
+    background: var(--white);
+    border: 1px solid var(--blue-200);
+    border-radius: 16px;
+    overflow: hidden;
+    transition:
+        transform .22s ease,
+        background .22s ease,
+        border-color .22s ease,
+        box-shadow .22s ease;
+}
+
+/* Línea lateral al seleccionar un perfil */
+
+.profile-option::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 4px;
+    background: var(--blue-500);
+    transform: scaleY(0);
+    transition: transform .22s ease;
+}
+
+.profile-option:hover {
+    color: var(--ink);
+    text-decoration: none;
+    transform: translateY(-3px);
+    border-color: var(--blue-500);
+    background: var(--blue-50);
+    box-shadow: 0 10px 24px rgba(14, 58, 55, .10);
+}
+
+.profile-option:hover::before,
+.profile-option:focus-visible::before {
+    transform: scaleY(1);
+}
+
+.profile-option:focus-visible {
+    outline: 3px solid var(--blue-600);
+    outline-offset: 4px;
+}
+
+.profile-option:active {
+    transform: translateY(0);
+}
+
+
+/* Iconos de los perfiles */
+
+.profile-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 62px;
+    height: 62px;
+    flex-shrink: 0;
+    color: var(--teal-800);
+    background: linear-gradient(
+        145deg,
+        var(--blue-100),
+        var(--blue-200)
+    );
+    border-radius: 16px;
+    transition:
+        background .22s ease,
+        color .22s ease,
+        transform .22s ease;
+}
+
+.profile-icon svg {
+    width: 30px;
+    height: 30px;
+}
+
+.profile-option:hover .profile-icon {
+    color: #ffffff;
+    background: var(--teal-800);
+    transform: scale(1.04);
+}
+
+
+/* Información de los perfiles */
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    gap: 5px;
+}
+
+.profile-info strong {
+    color: var(--teal-900);
+    font-family: "Sora", sans-serif;
+    font-size: 1.04em;
+    font-weight: 700;
+}
+
+.profile-info small {
+    color: var(--muted);
+    font-size: .88em;
+    line-height: 1.45;
+}
+
+.profile-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    color: var(--blue-600);
+    font-size: 30px;
+    line-height: 1;
+    transition: transform .22s ease;
+}
+
+.profile-option:hover .profile-arrow {
+    transform: translateX(4px);
+}
+
+
+/* 7. REGISTRO DE PACIENTES */
+
+.portal-register {
+    margin-top: 30px;
+    padding-top: 24px;
+    text-align: center;
+    border-top: 1px solid var(--line);
+}
+
+.portal-register p {
+    margin: 0 0 6px;
+    color: var(--muted);
+    font-size: .92em;
+}
+
+.portal-register a {
+    display: inline-block;
+    color: var(--blue-600);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.portal-register a:hover {
+    color: var(--teal-900);
+    text-decoration: underline;
+}
+
+
+/* 8. CONTENEDOR DE FORMULARIOS */
+
+#selectorPerfiles[hidden],
+#contenedorFormulario[hidden] {
+    display: none !important;
+}
+
+#contenedorFormulario {
+    width: 100%;
+    min-width: 0;
+}
+
+#contenedorFormulario .login-card {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.portal-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+    padding: 8px 0;
+    color: var(--blue-600);
+    background: transparent;
+    border: none;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.portal-back:hover {
+    color: var(--teal-900);
+    text-decoration: underline;
+}
+
+.portal-enter {
+    animation: portal-aparecer .32s ease both;
+}
+
+@keyframes portal-aparecer {
+    from {
+        opacity: 0;
+        transform: translateX(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+/* 9. DISEÑO RESPONSIVE - TABLETS */
+
+@media (max-width: 1000px) {
+
+    .portal-page {
+        padding: 28px 20px;
+    }
+
+    .portal-access {
+        padding: 36px 28px;
+    }
+
+    .banner-content {
+        padding: 32px 28px 0;
+    }
+
+    .banner-benefits {
+        padding: 16px 28px;
+    }
+
+    .profile-option {
+        padding: 16px 13px;
+        gap: 12px;
+    }
+
+    .profile-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 13px;
+    }
+
+    .profile-icon svg {
+        width: 26px;
+        height: 26px;
+    }
+}
+
+
+/* 10. DISEÑO RESPONSIVE - CELULARES */
+
+@media (max-width: 760px) {
+
+    .portal-page {
+        min-height: calc(100dvh - 72px);
+        padding: 20px 14px 32px;
+        align-items: flex-start;
+    }
+
+    .portal-layout {
+        grid-template-columns: 1fr;
+        max-width: 540px;
+        border-radius: 22px;
+    }
+
+    .banner-content {
+        padding: 28px 26px;
+    }
+
+    .banner-eyebrow {
+        margin-bottom: 18px;
+    }
+
+    .portal-banner h1 {
+        font-size: 32px;
+        letter-spacing: -.8px;
+    }
+
+    .banner-accent {
+        margin: 16px 0;
+    }
+
+    .banner-description {
+        font-size: .95em;
+    }
+
+    /* Banner compacto para facilitar el acceso */
+
+    .banner-illustration,
+    .banner-benefits {
+        display: none;
+    }
+
+    .portal-access {
+        padding: 30px 24px;
+    }
+
+    .access-heading {
+        margin-bottom: 24px;
+    }
+
+    .profile-option {
+        padding: 16px;
+    }
+
+    .profile-option:hover {
+        transform: none;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .portal-access {
+        padding: 26px 16px;
+    }
+
+    .banner-content {
+        padding: 24px 20px;
+    }
+
+    .profile-option {
+        padding: 13px 10px;
+        gap: 10px;
+    }
+
+    .profile-icon {
+        width: 44px;
+        height: 44px;
+    }
+
+    .profile-info strong {
+        font-size: .95em;
+    }
+
+    .profile-arrow {
+        width: 20px;
+    }
+}
+
+
+/* 11. ACCESIBILIDAD - TAMAÑO DE TEXTO */
+
+body.texto-grande .portal-banner h1 {
+    font-size: clamp(34px, 4vw, 50px);
+}
+
+body.texto-muy-grande .portal-banner h1 {
+    font-size: clamp(38px, 4.5vw, 56px);
+}
+
+body.texto-grande .profile-info strong {
+    font-size: 1.15em;
+}
+
+body.texto-muy-grande .profile-info strong {
+    font-size: 1.25em;
+}
+
+body.texto-grande .profile-info small,
+body.texto-muy-grande .profile-info small {
+    font-size: 1em;
+    overflow-wrap: anywhere;
+}
+
+
+/* 12. ACCESIBILIDAD - ALTO CONTRASTE */
+
+body.alto-contraste .portal-page,
+body.alto-contraste .portal-layout,
+body.alto-contraste .portal-access,
+body.alto-contraste .portal-banner,
+body.alto-contraste .profile-option {
+    background: #000000;
+    color: #ffffff;
+    border-color: #ffffff;
+}
+
+body.alto-contraste .portal-banner h1,
+body.alto-contraste .portal-banner h1 span,
+body.alto-contraste .access-heading h2,
+body.alto-contraste .profile-info strong {
+    color: #ffffff;
+}
+
+body.alto-contraste .banner-description,
+body.alto-contraste .access-heading p,
+body.alto-contraste .profile-info small,
+body.alto-contraste .portal-register p {
+    color: #ffffff;
+}
+
+body.alto-contraste .profile-icon {
+    background: #ffffff;
+    color: #000000;
+}
+
+body.alto-contraste .access-eyebrow,
+body.alto-contraste .banner-eyebrow span,
+body.alto-contraste .portal-register a,
+body.alto-contraste .portal-back,
+body.alto-contraste .profile-arrow {
+    color: #ffff00;
+}
+
+body.alto-contraste .profile-option:hover,
+body.alto-contraste .profile-option:focus-visible {
+    outline: 3px solid #ffff00;
+    outline-offset: 3px;
+}
+
+
+/* 13. ACCESIBILIDAD - MOVIMIENTO REDUCIDO */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .banner-illustration svg,
+    .portal-enter {
+        animation: none;
+    }
+
+    .profile-option,
+    .profile-option::before,
+    .profile-icon,
+    .profile-arrow {
+        transition: none;
+    }
+
+    .profile-option:hover,
+    .profile-option:hover .profile-icon,
+    .profile-option:hover .profile-arrow {
+        transform: none;
+    }
+}
+
+
+/* ==================================================
+   14. OPTIMIZACIÓN DE ESPACIOS DEL PORTAL
+   ================================================== */
+
+@media (min-width: 761px) {
+
+    .portal-page {
+        padding: 20px 24px;
+    }
+
+    .portal-layout {
+        max-width: 1080px;
+    }
+
+    /* Banner institucional */
+
+    .banner-content {
+        padding: 28px 32px 0;
+    }
+
+    .banner-eyebrow {
+        margin-bottom: 18px;
+    }
+
+    .banner-eyebrow svg {
+        width: 36px;
+        height: 36px;
+    }
+
+    .portal-banner h1 {
+        font-size: clamp(28px, 2.7vw, 38px);
+        line-height: 1.2;
+    }
+
+    .banner-accent {
+        margin: 16px 0 14px;
+    }
+
+    .banner-description {
+        font-size: .95em;
+        line-height: 1.5;
+    }
+
+    /* Ilustración más compacta */
+
+    .banner-illustration {
+        padding: 4px 20px;
+    }
+
+    .banner-illustration svg {
+        max-width: 270px;
+    }
+
+    /* Beneficios institucionales */
+
+    .banner-benefits {
+        padding: 10px 32px 14px;
+    }
+
+    .banner-benefit {
+        padding: 9px 0;
+        font-size: .88em;
+    }
+
+    .banner-benefit svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Panel de accesos */
+
+    .portal-access {
+        padding: 28px 32px;
+    }
+
+    .access-heading {
+        margin-bottom: 20px;
+    }
+
+    .access-eyebrow {
+        margin-bottom: 8px;
+    }
+
+    .access-heading h2 {
+        font-size: 30px;
+        margin-bottom: 8px;
+    }
+
+    /* Tarjetas de perfiles */
+
+    .profile-list {
+        gap: 12px;
+    }
+
+    .profile-option {
+        padding: 13px 15px;
+        gap: 14px;
+    }
+
+    .profile-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+    }
+
+    .profile-icon svg {
+        width: 26px;
+        height: 26px;
+    }
+
+    .portal-register {
+        margin-top: 20px;
+        padding-top: 16px;
+    }
+
+    /* Formularios de inicio de sesión */
+
+    .portal-access:has(#selectorPerfiles[hidden]) {
+        justify-content: flex-start;
+    }
+
+    .portal-back {
+        margin-bottom: 14px;
+        padding: 4px 0;
+    }
+
+    #contenedorFormulario .login-card h1 {
+        font-size: 26px;
+        line-height: 1.3;
+        margin-bottom: 10px;
+    }
+
+    #contenedorFormulario .muted {
+        line-height: 1.5;
+        margin-bottom: 16px;
+    }
+
+    #contenedorFormulario .form-stack {
+        gap: 12px;
+    }
+
+    #contenedorFormulario .field {
+        gap: 5px;
+    }
+
+    #contenedorFormulario .field input {
+        min-height: 44px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    #contenedorFormulario .field-help {
+        font-size: .85em;
+        line-height: 1.4;
+    }
+
+    #contenedorFormulario .ayuda-pasos {
+        margin-top: 16px;
+        padding: 12px 16px;
+    }
+
+    #contenedorFormulario .login-foot {
+        margin-top: 14px;
+    }
+}
+
+
+/* Conservar tamaños de texto accesibles */
+
+body.texto-grande #contenedorFormulario .login-card h1 {
+    font-size: 32px;
+}
+
+body.texto-muy-grande #contenedorFormulario .login-card h1 {
+    font-size: 38px;
+}
+
+body.texto-grande #contenedorFormulario .field-help,
+body.texto-muy-grande #contenedorFormulario .field-help {
+    font-size: 1em;
+}
+
+
+
+
+/* ==================================================
+   15. OPTIMIZACIÓN DEL PORTAL PARA CELULARES
+   ================================================== */
+
+@media (max-width: 760px) {
+
+    /* Distribución general */
+
+    .portal-page {
+        padding: 12px 12px 80px;
+    }
+
+    .portal-layout {
+        border-radius: 18px;
+    }
+
+    /* Banner institucional compacto */
+
+    .banner-content {
+        padding: 18px 20px;
+    }
+
+    .banner-eyebrow {
+        gap: 8px;
+        margin-bottom: 10px;
+    }
+
+    .banner-eyebrow svg {
+        width: 30px;
+        height: 30px;
+        padding: 6px;
+        border-radius: 9px;
+    }
+
+    .banner-eyebrow span {
+        letter-spacing: 1.2px;
+    }
+
+    .portal-banner h1 {
+        font-size: clamp(24px, 6vw, 30px);
+        line-height: 1.2;
+    }
+
+    .banner-accent {
+        width: 36px;
+        height: 3px;
+        margin: 10px 0;
+    }
+
+    .banner-description {
+        font-size: .9em;
+        line-height: 1.45;
+    }
+
+    /* Panel de selección de perfiles */
+
+    .portal-access {
+        padding: 20px 16px;
+    }
+
+    .access-heading {
+        margin-bottom: 16px;
+    }
+
+    .access-eyebrow {
+        margin-bottom: 6px;
+    }
+
+    .access-heading h2 {
+        font-size: 25px;
+        margin-bottom: 6px;
+    }
+
+    .access-heading p {
+        line-height: 1.4;
+    }
+
+    /* Tarjetas de acceso */
+
+    .profile-list {
+        gap: 10px;
+    }
+
+    .profile-option {
+        padding: 10px 12px;
+        gap: 10px;
+        min-height: 64px;
+        border-radius: 12px;
+    }
+
+    .profile-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+    }
+
+    .profile-icon svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .profile-info {
+        gap: 3px;
+        overflow-wrap: anywhere;
+    }
+
+    .profile-arrow {
+        width: 18px;
+        font-size: 24px;
+    }
+
+    /* Enlace de registro */
+
+    .portal-register {
+        margin-top: 16px;
+        padding-top: 14px;
+    }
+
+    /* Banner reducido al abrir un formulario */
+
+    .portal-layout:has(#selectorPerfiles[hidden])
+    .banner-content {
+        padding: 14px 20px;
+    }
+
+    .portal-layout:has(#selectorPerfiles[hidden])
+    .banner-eyebrow {
+        margin-bottom: 8px;
+    }
+
+    .portal-layout:has(#selectorPerfiles[hidden])
+    .portal-banner h1 {
+        font-size: 1.2em;
+        letter-spacing: -.5px;
+    }
+
+    .portal-layout:has(#selectorPerfiles[hidden])
+    .portal-banner h1 span {
+        display: inline;
+    }
+
+    .portal-layout:has(#selectorPerfiles[hidden])
+    .banner-accent,
+
+    .portal-layout:has(#selectorPerfiles[hidden])
+    .banner-description {
+        display: none;
+    }
+
+    /* Formularios de acceso y registro */
+
+    .portal-back {
+        min-height: 44px;
+        margin-bottom: 8px;
+        padding: 4px 0;
+    }
+
+    #contenedorFormulario .login-card h1 {
+        font-size: 24px;
+        line-height: 1.3;
+        margin-bottom: 10px;
+        overflow-wrap: anywhere;
+    }
+
+    #contenedorFormulario .muted {
+        line-height: 1.45;
+        margin-bottom: 16px;
+    }
+
+    #contenedorFormulario .form-stack {
+        gap: 12px;
+    }
+
+    #contenedorFormulario .field {
+        gap: 5px;
+        min-width: 0;
+    }
+
+    #contenedorFormulario .field input,
+    #contenedorFormulario .field select {
+        min-width: 0;
+        min-height: 44px;
+        font-size: 16px;
+    }
+
+    #contenedorFormulario .button {
+        min-height: 44px;
+    }
+
+    #contenedorFormulario .form-grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    #contenedorFormulario .input-with-button {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    #contenedorFormulario .ayuda-pasos {
+        margin-top: 16px;
+        padding: 12px;
+    }
+
+    /* Conservar el aumento de texto accesible */
+
+    body.texto-grande .portal-layout:has(#selectorPerfiles[hidden])
+    .portal-banner h1 {
+        font-size: 1.4em;
+    }
+
+    body.texto-muy-grande .portal-layout:has(#selectorPerfiles[hidden])
+    .portal-banner h1 {
+        font-size: 1.6em;
+    }
+
+    body.texto-grande #contenedorFormulario .login-card h1 {
+        font-size: 32px;
+    }
+
+    body.texto-muy-grande #contenedorFormulario .login-card h1 {
+        font-size: 38px;
+    }
+
+    body.texto-grande #contenedorFormulario .field input,
+    body.texto-grande #contenedorFormulario .field select,
+    body.texto-muy-grande #contenedorFormulario .field input,
+    body.texto-muy-grande #contenedorFormulario .field select {
+        font-size: 1em;
+    }
+}
+
+
+/* ==================================================
+   16. ACCESIBILIDAD ADAPTADA A CELULARES
+   ================================================== */
+
+@media (max-width: 760px) {
+
+    /* Posición de la barra flotante */
+
+    .barra-accesibilidad {
+        right: 12px;
+        bottom: 12px;
+        gap: 8px;
+    }
+
+    /* Botón circular de accesibilidad */
+
+    body .boton-accesibilidad {
+        width: 52px;
+        height: 52px;
+        min-height: 52px;
+        padding: 0;
+        gap: 0;
+        border-radius: 50%;
+        justify-content: center;
+        align-items: center;
+        font-size: 24px;
+    }
+
+    /* Ocultar únicamente el texto visual */
+
+    .boton-accesibilidad .acc-texto {
+        display: none;
+    }
+
+    /* Menú adaptable a pantallas pequeñas */
+
+    .panel-accesibilidad {
+        width: min(320px, calc(100vw - 24px));
+        max-height: calc(100dvh - 100px);
+        overflow-y: auto;
+        padding: 14px;
+    }
+
+    /* Mantener las opciones dentro del panel */
+
+    .acc-fila {
+        grid-template-columns: 48px minmax(0, 1fr) 48px;
+        gap: 6px;
+    }
+
+    .acc-opcion {
+        padding: 10px 8px;
+        overflow-wrap: anywhere;
+    }
+
+    /* Conservar el botón compacto al aumentar la letra */
+
+    body.texto-grande .boton-accesibilidad,
+    body.texto-muy-grande .boton-accesibilidad {
+        width: 52px;
+        height: 52px;
+        min-height: 52px;
+        padding: 0;
+        font-size: 24px;
+    }
+
+    /* Adaptación al modo de alto contraste */
+
+    body.alto-contraste .boton-accesibilidad {
+        background: #000;
+        color: #fff;
+        border-color: #fff;
+    }
+
+    body.alto-contraste .panel-accesibilidad {
+        border-color: #000;
+    }
+}
+
+/* 17. Separación de la línea decorativa y el título */
+#contenedorFormulario .login-card {
+    padding-top: 22px;
+}

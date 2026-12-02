@@ -436,7 +436,7 @@ function buscarPersonaPorDni($dni)
     // 1) Pacientes ya registrados en MySQL (incluye las 7 cuentas nuevas).
     $db = ConectarseOpcional();
     if ($db) {
-        $stmt = @$db->prepare("SELECT nomp, apep, telp, correo, fechanac, direccion, distrito FROM paciente WHERE dni = ? LIMIT 1");
+        $stmt = @$db->prepare("SELECT nomp, apep, telp, correo FROM paciente WHERE dni = ? LIMIT 1");
         if ($stmt) {
             $stmt->bind_param("s", $dni);
             $stmt->execute();
@@ -444,23 +444,12 @@ function buscarPersonaPorDni($dni)
             $stmt->close();
             $db->close();
             if ($fila) {
-                $fechanac = (string)($fila['fechanac'] ?? '');
-                $edad = '';
-                if ($fechanac !== '' && $fechanac !== '0000-00-00') {
-                    $nac = DateTime::createFromFormat('Y-m-d', $fechanac);
-                    if ($nac) $edad = (string)$nac->diff(new DateTime('today'))->y;
-                }
-                $direccion = trim((string)($fila['direccion'] ?? ''));
-                $distrito  = trim((string)($fila['distrito'] ?? ''));
-                if ($direccion !== '' && $distrito !== '') $direccion .= ', ' . $distrito;
                 return [
                     'dni'       => $dni,
                     'nombres'   => tituloPersona($fila['nomp'] ?? ''),
                     'apellidos' => tituloPersona($fila['apep'] ?? ''),
                     'telefono'  => (string)($fila['telp'] ?? ''),
                     'correo'    => (string)($fila['correo'] ?? ''),
-                    'edad'      => $edad,
-                    'direccion' => $direccion,
                     'fuente'    => 'Base de datos PrimeLab',
                 ];
             }

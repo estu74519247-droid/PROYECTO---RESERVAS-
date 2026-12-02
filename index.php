@@ -1,6 +1,7 @@
 <?php
 // Punto de entrada público. Solo se cargan las rutas de esta lista.
 $rutas = [
+    'inicio.html'       => 'vistas/inicio.html',
     'index.html'        => 'vistas/pacientes/index.html',
     'registro.html'     => 'vistas/pacientes/registro.html',
     'admin_login.html'  => 'vistas/admin/admin_login.html',
@@ -8,7 +9,6 @@ $rutas = [
 
     'login.php'          => 'acceso/login.php',
     'login_paciente.php' => 'acceso/login_paciente.php',
-    'acceso_paciente.php'=> 'acceso/acceso_paciente.php',
     'login_medico.php'   => 'acceso/login_medico.php',
     'registro.php'       => 'acceso/registro.php',
     'logout.php'         => 'acceso/logout.php',
@@ -32,7 +32,7 @@ $rutas = [
 $rutaSolicitada = explode('?', $_SERVER['REQUEST_URI'] ?? '/', 2)[0];
 $nombreRuta = strtolower(substr($rutaSolicitada, strrpos($rutaSolicitada, '/') + 1));
 if ($nombreRuta === '' || $nombreRuta === 'index.php') {
-    $nombreRuta = 'index.html';
+    $nombreRuta = 'inicio.html';
 }
 
 if (!isset($rutas[$nombreRuta])) {
