@@ -881,3 +881,319 @@ body.texto-grande #contenedorFormulario .field-help,
 body.texto-muy-grande #contenedorFormulario .field-help {
     font-size: 1em;
 }
+
+
+
+
+/* ==================================================
+   15. OPTIMIZACIÓN DEL PORTAL PARA CELULARES
+   ================================================== */
+
+@media (max-width: 760px) {
+
+    /* Distribución general */
+
+    .portal-page {
+        padding: 12px 12px 80px;
+    }
+
+    .portal-layout {
+        border-radius: 18px;
+    }
+
+    /* Banner institucional compacto */
+
+    .banner-content {
+        padding: 18px 20px;
+    }
+
+    .banner-eyebrow {
+        gap: 8px;
+        margin-bottom: 10px;
+    }
+
+    .banner-eyebrow svg {
+        width: 30px;
+        height: 30px;
+        padding: 6px;
+        border-radius: 9px;
+    }
+
+    .banner-eyebrow span {
+        letter-spacing: 1.2px;
+    }
+
+    .portal-banner h1 {
+        font-size: clamp(24px, 6vw, 30px);
+        line-height: 1.2;
+    }
+
+    .banner-accent {
+        width: 36px;
+        height: 3px;
+        margin: 10px 0;
+    }
+
+    .banner-description {
+        font-size: .9em;
+        line-height: 1.45;
+    }
+
+    /* Panel de selección de perfiles */
+
+    .portal-access {
+        padding: 20px 16px;
+    }
+
+    .access-heading {
+        margin-bottom: 16px;
+    }
+
+    .access-eyebrow {
+        margin-bottom: 6px;
+    }
+
+    .access-heading h2 {
+        font-size: 25px;
+        margin-bottom: 6px;
+    }
+
+    .access-heading p {
+        line-height: 1.4;
+    }
+
+    /* Tarjetas de acceso */
+
+    .profile-list {
+        gap: 10px;
+    }
+
+    .profile-option {
+        padding: 10px 12px;
+        gap: 10px;
+        min-height: 64px;
+        border-radius: 12px;
+    }
+
+    .profile-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+    }
+
+    .profile-icon svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .profile-info {
+        gap: 3px;
+        overflow-wrap: anywhere;
+    }
+
+    .profile-arrow {
+        width: 18px;
+        font-size: 24px;
+    }
+
+    /* Enlace de registro */
+
+    .portal-register {
+        margin-top: 16px;
+        padding-top: 14px;
+    }
+
+    /* Banner reducido al abrir un formulario */
+
+    .portal-layout:has(#selectorPerfiles[hidden])
+    .banner-content {
+        padding: 14px 20px;
+    }
+
+    .portal-layout:has(#selectorPerfiles[hidden])
+    .banner-eyebrow {
+        margin-bottom: 8px;
+    }
+
+    .portal-layout:has(#selectorPerfiles[hidden])
+    .portal-banner h1 {
+        font-size: 1.2em;
+        letter-spacing: -.5px;
+    }
+
+    .portal-layout:has(#selectorPerfiles[hidden])
+    .portal-banner h1 span {
+        display: inline;
+    }
+
+    .portal-layout:has(#selectorPerfiles[hidden])
+    .banner-accent,
+
+    .portal-layout:has(#selectorPerfiles[hidden])
+    .banner-description {
+        display: none;
+    }
+
+    /* Formularios de acceso y registro */
+
+    .portal-back {
+        min-height: 44px;
+        margin-bottom: 8px;
+        padding: 4px 0;
+    }
+
+    #contenedorFormulario .login-card h1 {
+        font-size: 24px;
+        line-height: 1.3;
+        margin-bottom: 10px;
+        overflow-wrap: anywhere;
+    }
+
+    #contenedorFormulario .muted {
+        line-height: 1.45;
+        margin-bottom: 16px;
+    }
+
+    #contenedorFormulario .form-stack {
+        gap: 12px;
+    }
+
+    #contenedorFormulario .field {
+        gap: 5px;
+        min-width: 0;
+    }
+
+    #contenedorFormulario .field input,
+    #contenedorFormulario .field select {
+        min-width: 0;
+        min-height: 44px;
+        font-size: 16px;
+    }
+
+    #contenedorFormulario .button {
+        min-height: 44px;
+    }
+
+    #contenedorFormulario .form-grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    #contenedorFormulario .input-with-button {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    #contenedorFormulario .ayuda-pasos {
+        margin-top: 16px;
+        padding: 12px;
+    }
+
+    /* Conservar el aumento de texto accesible */
+
+    body.texto-grande .portal-layout:has(#selectorPerfiles[hidden])
+    .portal-banner h1 {
+        font-size: 1.4em;
+    }
+
+    body.texto-muy-grande .portal-layout:has(#selectorPerfiles[hidden])
+    .portal-banner h1 {
+        font-size: 1.6em;
+    }
+
+    body.texto-grande #contenedorFormulario .login-card h1 {
+        font-size: 32px;
+    }
+
+    body.texto-muy-grande #contenedorFormulario .login-card h1 {
+        font-size: 38px;
+    }
+
+    body.texto-grande #contenedorFormulario .field input,
+    body.texto-grande #contenedorFormulario .field select,
+    body.texto-muy-grande #contenedorFormulario .field input,
+    body.texto-muy-grande #contenedorFormulario .field select {
+        font-size: 1em;
+    }
+}
+
+
+/* ==================================================
+   16. ACCESIBILIDAD ADAPTADA A CELULARES
+   ================================================== */
+
+@media (max-width: 760px) {
+
+    /* Posición de la barra flotante */
+
+    .barra-accesibilidad {
+        right: 12px;
+        bottom: 12px;
+        gap: 8px;
+    }
+
+    /* Botón circular de accesibilidad */
+
+    body .boton-accesibilidad {
+        width: 52px;
+        height: 52px;
+        min-height: 52px;
+        padding: 0;
+        gap: 0;
+        border-radius: 50%;
+        justify-content: center;
+        align-items: center;
+        font-size: 24px;
+    }
+
+    /* Ocultar únicamente el texto visual */
+
+    .boton-accesibilidad .acc-texto {
+        display: none;
+    }
+
+    /* Menú adaptable a pantallas pequeñas */
+
+    .panel-accesibilidad {
+        width: min(320px, calc(100vw - 24px));
+        max-height: calc(100dvh - 100px);
+        overflow-y: auto;
+        padding: 14px;
+    }
+
+    /* Mantener las opciones dentro del panel */
+
+    .acc-fila {
+        grid-template-columns: 48px minmax(0, 1fr) 48px;
+        gap: 6px;
+    }
+
+    .acc-opcion {
+        padding: 10px 8px;
+        overflow-wrap: anywhere;
+    }
+
+    /* Conservar el botón compacto al aumentar la letra */
+
+    body.texto-grande .boton-accesibilidad,
+    body.texto-muy-grande .boton-accesibilidad {
+        width: 52px;
+        height: 52px;
+        min-height: 52px;
+        padding: 0;
+        font-size: 24px;
+    }
+
+    /* Adaptación al modo de alto contraste */
+
+    body.alto-contraste .boton-accesibilidad {
+        background: #000;
+        color: #fff;
+        border-color: #fff;
+    }
+
+    body.alto-contraste .panel-accesibilidad {
+        border-color: #000;
+    }
+}
