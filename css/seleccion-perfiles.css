@@ -1197,3 +1197,8 @@ body.texto-muy-grande #contenedorFormulario .field-help {
         border-color: #000;
     }
 }
+
+/* 17. Separación de la línea decorativa y el título */
+#contenedorFormulario .login-card {
+    padding-top: 22px;
+}
